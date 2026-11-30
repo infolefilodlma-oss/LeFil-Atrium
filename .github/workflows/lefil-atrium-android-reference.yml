@@ -3,6 +3,10 @@ name: lefil-atrium-android-reference
 on:
   workflow_dispatch:
 
+concurrency:
+  group: atrium-android-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: read
 
