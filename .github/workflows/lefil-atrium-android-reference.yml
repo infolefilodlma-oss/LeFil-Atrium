@@ -28,7 +28,7 @@ jobs:
         run: |
           mkdir -p android/app
           cat > android/app/google-services.json <<'JSON'
-          {"project_info":{"project_number":"000000000000","project_id":"humhub-reference-placeholder","storage_bucket":"humhub-reference-placeholder.appspot.com"},"client":[{"client_info":{"mobilesdk_app_id":"1:000000000000:android:0000000000000000000000","android_client_info":{"package_name":"com.humhub.app"}},"oauth_client":[],"api_key":[{"current_key":"APlaceholder-not-a-real-api-key00000000"}],"services":{"appinvite_service":{"other_platform_oauth_client":[]}}}],"configuration_version":"1"}
+          {"project_info":{"project_number":"000000000000","project_id":"humhub-reference-placeholder","storage_bucket":"humhub-reference-placeholder.appspot.com"},"client":[{"client_info":{"mobilesdk_app_id":"1:000000000000:android:0000000000000000000000","android_client_info":{"package_name":"net.lefil.atrium"}},"oauth_client":[],"api_key":[{"current_key":"APlaceholder-not-a-real-api-key00000000"}],"services":{"appinvite_service":{"other_platform_oauth_client":[]}}}],"configuration_version":"1"}
           JSON
       - run: flutter pub get
       - run: flutter build apk --release --build-number=${{ github.run_number }}
