@@ -85,8 +85,8 @@ class FlavoredWebViewState extends ConsumerState<WebViewF> {
           // The system surface is neutral; Atrium's purple theme starts below
           // the top SafeArea inset, inside the application content.
           backgroundColor: systemSurface,
-          body: SafeArea(
-            bottom: false,
+      body: SafeArea(
+        bottom: true,
             child: FileUploadManagerWidget(
               child: InAppWebView(
               preventGestureDelay: true,
