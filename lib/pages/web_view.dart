@@ -250,8 +250,11 @@ class WebViewAppState extends ConsumerState<WebView> {
     _pageIdleTimer = Timer(_pageIdleDuration, () {
       if (_pushTokenRegistered) return;
       if (ref.read(humHubProvider).openerState != OpenerState.hidden) return;
-      _pushTokenRegistered = true;
-      unawaited(registerPushToken(ref));
+      unawaited(registerPushToken(ref).then((registered) {
+        if (mounted && !registered) {
+          _pushTokenRegistered = false;
+        }
+      }));
     });
   }
 

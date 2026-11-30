@@ -13,23 +13,23 @@ import 'package:loggy/loggy.dart';
 /// Fetches a fresh FCM token (never trusts a previously cached one, since the
 /// backend may have discarded a registration without the app knowing) and
 /// registers it against the currently active, authenticated instance webview.
-Future<void> registerPushToken(WidgetRef ref) async {
+Future<bool> registerPushToken(WidgetRef ref) async {
   final token = await FirebaseMessaging.instance.getTokenSafe();
   if (token == null) {
     logInfo('Firebase reported null token.');
-    return;
+    return false;
   }
 
   final humHub = ref.read(humHubProvider);
   if (humHub.openerState != OpenerState.hidden) {
     logInfo('Opener is not hidden, skipping token registration name: PushPlugin');
-    return;
+    return false;
   }
 
   final startUrl = humHub.manifest?.startUrl;
   if (startUrl == null || WebViewGlobalController.value == null) {
     logInfo('No active instance session, skipping token registration name: PushPlugin');
-    return;
+    return false;
   }
 
   logInfo('Registering Firebase token $token name: PushPlugin');
@@ -41,9 +41,11 @@ Future<void> registerPushToken(WidgetRef ref) async {
   final success = res is Map && res['status'] == 200;
   if (!success) {
     logError('Failed to register push token name: PushPlugin, response: ${jsonEncode(res)}');
+    return false;
   }
 
   ref.read(humHubProvider).setToken(token);
+  return true;
 }
 
 /// Re-registers the FCM token whenever Firebase rotates it. Post-login
@@ -69,7 +71,7 @@ class _RegisterTokenState extends ConsumerState<RegisterToken> {
   void initState() {
     super.initState();
     _tokenRefreshSubscription = FirebaseMessaging.instance.onTokenRefresh.listen((_) {
-      unawaited(registerPushToken(ref));
+      unawaited(registerPushToken(ref).then((_) {}));
     });
   }
 
