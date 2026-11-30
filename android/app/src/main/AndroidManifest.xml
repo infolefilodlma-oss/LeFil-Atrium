@@ -59,7 +59,7 @@
 
 
     <application
-            android:label="Le Fil Atrium"
+            android:label="Atrium"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="false"
