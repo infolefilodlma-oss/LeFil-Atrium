@@ -65,16 +65,30 @@ class FlavoredWebViewState extends ConsumerState<WebViewF> {
   @override
   Widget build(BuildContext context) {
     ref.watch(humHubFRemoteConfigProvider);
+    final isDark = MediaQuery.platformBrightnessOf(context) == Brightness.dark;
+    final systemSurface = isDark ? Colors.black : Colors.white;
+    final systemOverlay = SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+      statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
+      systemNavigationBarColor: systemSurface,
+      systemNavigationBarIconBrightness: isDark ? Brightness.light : Brightness.dark,
+      systemNavigationBarDividerColor: systemSurface,
+    );
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) => exitApp(context, ref),
-      child: Scaffold(
-        key: _scaffoldKey,
-        backgroundColor: HexColor(instance.manifest.themeColor),
-        body: SafeArea(
-          bottom: false,
-          child: FileUploadManagerWidget(
-            child: InAppWebView(
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: systemOverlay,
+        child: Scaffold(
+          key: _scaffoldKey,
+          // The system surface is neutral; Atrium's purple theme starts below
+          // the top SafeArea inset, inside the application content.
+          backgroundColor: systemSurface,
+          body: SafeArea(
+            bottom: false,
+            child: FileUploadManagerWidget(
+              child: InAppWebView(
               preventGestureDelay: true,
               initialUrlRequest: _initialRequest,
               initialSettings: WebViewGlobalController.settings(),
@@ -94,6 +108,7 @@ class FlavoredWebViewState extends ConsumerState<WebViewF> {
                 return PermissionResponse(resources: request.resources, action: PermissionResponseAction.GRANT);
               },
               onGeolocationPermissionsShowPrompt: WebViewGlobalController.onGeolocationPermissionsShowPrompt,
+              ),
             ),
           ),
         ),
