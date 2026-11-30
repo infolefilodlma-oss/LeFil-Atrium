@@ -75,8 +75,7 @@ jobs:
           test "$(dirname "$(realpath android/app/keystore.jks)")" = "$(realpath android/app)"
           echo "Preflight paths: OK"
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -maxdepth 2 -type f -name apksigner | sort -V | tail -n 1)"
-          test -n "$APKSIGNER" && test -f "$APKSIGNER"
-          chmod +x "$APKSIGNER"
+          test -n "$APKSIGNER" && test -x "$APKSIGNER"
           echo "APKSIGNER=$APKSIGNER" >> "$GITHUB_ENV"
           command -v adb >/dev/null
           command -v keytool >/dev/null
