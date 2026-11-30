@@ -26,6 +26,10 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
+      - name: Prepare Android tools
+        uses: android-actions/setup-android@v3
+      - name: Ensure Android verification tools
+        run: sdkmanager "platform-tools" "build-tools;35.0.0"
       - name: Install Firebase configuration
         env:
           FIREBASE_CONFIG_B64: ${{ secrets.FIREBASE_GOOGLE_SERVICES_JSON_BASE64 }}
