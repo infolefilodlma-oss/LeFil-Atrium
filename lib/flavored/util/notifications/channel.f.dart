@@ -14,16 +14,19 @@ class NotificationChannelF extends NotificationChannel {
   ///
   @override
   Future<void> onTap(String? payload) async {
-    if (payload != null) {
+    if (payload != null && payload.trim().isNotEmpty) {
       payload = await NotificationChannel.normalizePushPayload(payload);
-    }
-    if (payload != null && Keys.navigatorKey.currentState != null) {
-      Keys.navigatorKey.currentState!
-          .pushNamedAndRemoveUntil(WebViewF.path, (route) => false, arguments: payload);
     } else {
-      if (payload != null) {
-        InitFromUrl.setPayload(payload);
-      }
+      payload = null;
+    }
+    final navigatorState = Keys.navigatorKey.currentState;
+    if (navigatorState != null) {
+      navigatorState
+          .pushNamedAndRemoveUntil(WebViewF.path, (route) => false, arguments: payload);
+      return;
+    }
+    if (payload != null) {
+      InitFromUrl.setPayload(payload);
     }
   }
 }

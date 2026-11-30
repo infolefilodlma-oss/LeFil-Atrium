@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:humhub/models/event.dart';
 import 'package:humhub/pages/settings/provider.dart';
 import 'package:humhub/util/extensions.dart';
-import 'package:humhub/util/loading_provider.dart';
 import 'package:humhub/util/notifications/channel.dart';
 import 'package:humhub/util/notifications/plugin.dart';
 import 'package:humhub/util/notifications/service.dart';
@@ -45,22 +44,18 @@ class PushPluginState extends ConsumerState<PushPlugin> {
       }
     });
 
-    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) async {
       logInfo("Firebase messaging onMessageOpenedApp");
       final data = PushEvent(message).parsedData;
-      ref.read(notificationChannelProvider).value!.onTap(data.redirectUrl);
+      await ref.read(notificationChannelProvider).value!.onTap(data.redirectUrl);
     });
 
     //When the app is terminated, i.e., app is neither in foreground or background.
     FirebaseMessaging.instance.getInitialMessage().then((RemoteMessage? message) async {
       logInfo(message);
       if (message != null) {
-        LoadingProvider.of(ref).showLoading(hideBackground: true);
         final data = PushEvent(message).parsedData;
-        if (data.redirectUrl != null) {
-          await Future.delayed(const Duration(milliseconds: 500));
-          ref.read(notificationChannelProvider).value!.onTap(data.redirectUrl);
-        }
+        await ref.read(notificationChannelProvider).value!.onTap(data.redirectUrl);
       }
     });
 

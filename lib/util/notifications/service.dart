@@ -44,13 +44,24 @@ class NotificationService {
   }
 
   static void handleNotification(NotificationResponse response) async {
-    final parsed = response.payload != null ? json.decode(response.payload!) : {};
-    if (parsed["redirectUrl"] != null) {
-      logInfo('NotificationService: Redirecting to ${parsed['redirectUrl']}');
-      var channel = await NotificationChannel.getChannel();
-      channel.onTap(parsed['redirectUrl']);
-      return;
+    final redirectUrl = redirectUrlFromPayload(response.payload);
+    logInfo('NotificationService: Notification tapped, destination: $redirectUrl');
+    final channel = await NotificationChannel.getChannel();
+    await channel.onTap(redirectUrl);
+  }
+
+  static String? redirectUrlFromPayload(String? payload) {
+    if (payload == null || payload.trim().isEmpty) return null;
+    try {
+      final parsed = json.decode(payload);
+      final redirectUrl = parsed is Map ? parsed['redirectUrl'] : null;
+      if (redirectUrl is String && redirectUrl.trim().isNotEmpty) {
+        return redirectUrl;
+      }
+    } catch (e) {
+      logWarning('NotificationService: Ignoring malformed notification payload: $e');
     }
+    return null;
   }
 
   Future<void> showNotification(

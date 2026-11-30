@@ -97,6 +97,10 @@ jobs:
           jarsigner -verify "$RUNNER_TEMP/signing-preflight/signed.jar" >/dev/null
           echo "Preflight Firebase, Android tools, paths and real signing: OK"
       - run: flutter pub get
+      - name: Run notification ATDD checks
+        run: flutter test test/notification_channel_test.dart test/notification_service_test.dart
+      - name: Analyze notification changes
+        run: flutter analyze lib/util/push/push_plugin.dart lib/util/notifications/service.dart lib/flavored/util/notifications/channel.f.dart test/notification_service_test.dart
       - run: flutter build apk --release --build-number=${{ github.run_number }}
       - name: Verify APK
         run: |
