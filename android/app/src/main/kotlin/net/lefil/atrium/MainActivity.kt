@@ -1,4 +1,4 @@
-package com.humhub.app
+package net.lefil.atrium
 
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -89,6 +89,6 @@ class MainActivity : FlutterFragmentActivity() {
 
     companion object {
         private const val APP_LINKS_CHANNEL = "humhub/app_links"
-        private const val GO_HUMHUB_HOST = "go.humhub.com"
+        private const val GO_HUMHUB_HOST = "atrium.le-fil.net"
     }
 }

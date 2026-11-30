@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.humhub.app">
+    package="net.lefil.atrium">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -59,7 +59,7 @@
 
 
     <application
-        android:label="HumHub"
+            android:label="Le Fil Atrium"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:allowBackup="false"
@@ -98,7 +98,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
 
                 <data
-                    android:host="go.humhub.com"
+                    android:host="atrium.le-fil.net"
                     android:scheme="https" />
             </intent-filter>
             <!--Add this filter, to support sharing any type of files-->
