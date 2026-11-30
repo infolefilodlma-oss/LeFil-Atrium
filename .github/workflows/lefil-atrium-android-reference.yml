@@ -27,29 +27,59 @@ jobs:
           channel: stable
           cache: true
       - name: Install Firebase configuration
+        env:
+          FIREBASE_CONFIG_B64: ${{ secrets.FIREBASE_GOOGLE_SERVICES_JSON_BASE64 }}
         run: |
-          if [ -z "${{ secrets.FIREBASE_GOOGLE_SERVICES_JSON_BASE64 }}" ]; then
+          if [ -z "$FIREBASE_CONFIG_B64" ]; then
             echo "::error::FIREBASE_GOOGLE_SERVICES_JSON_BASE64 is required; refusing a non-functional placeholder build."
             exit 1
           fi
           mkdir -p android/app
-          echo -n "${{ secrets.FIREBASE_GOOGLE_SERVICES_JSON_BASE64 }}" | base64 --decode > android/app/google-services.json
+          echo -n "$FIREBASE_CONFIG_B64" | base64 --decode > android/app/google-services.json
+          test "$(jq -r '.project_info.project_id' android/app/google-services.json)" = "humhub-lefil"
+          test "$(jq -r '.project_info.project_number' android/app/google-services.json)" = "914666467884"
           test "$(jq -r '.client[0].client_info.android_client_info.package_name' android/app/google-services.json)" = "net.lefil.atrium"
+          test "$(jq -r '.client[0].client_info.mobilesdk_app_id' android/app/google-services.json)" = "1:914666467884:android:eb75ebb87ba8313eaad789"
       - name: Configure release signing
+        env:
+          KEYSTORE_B64: ${{ secrets.PLAYSTORE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.PLAYSTORE_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.PLAYSTORE_KEY_PASSWORD }}
         run: |
-          if [ -z "${{ secrets.PLAYSTORE_STORE_PASSWORD }}" ] || \
-             [ -z "${{ secrets.PLAYSTORE_KEY_PASSWORD }}" ] || \
-             [ -z "${{ secrets.PLAYSTORE_KEYSTORE_BASE64 }}" ]; then
+          if [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_PASSWORD" ] || [ -z "$KEYSTORE_B64" ]; then
             echo "::error::Release signing secrets are required for a distributable APK."
             exit 1
           fi
-          echo -n "${{ secrets.PLAYSTORE_KEYSTORE_BASE64 }}" | base64 --decode > android/app/keystore.jks
+          echo -n "$KEYSTORE_B64" | base64 --decode > android/app/keystore.jks
           {
-            echo "storePassword=${{ secrets.PLAYSTORE_STORE_PASSWORD }}"
-            echo "keyPassword=${{ secrets.PLAYSTORE_KEY_PASSWORD }}"
+            echo "storePassword=$STORE_PASSWORD"
+            echo "keyPassword=$KEY_PASSWORD"
             echo "keyAlias=upload"
             echo "storeFile=./keystore.jks"
           } > android/key.properties
+      - name: Preflight Android, Firebase and signing
+        env:
+          STORE_PASSWORD: ${{ secrets.PLAYSTORE_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.PLAYSTORE_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -s android/app/google-services.json
+          test -s android/app/keystore.jks
+          test -s android/key.properties
+          test "$(awk -F= '$1 == "storeFile" {print $2}' android/key.properties)" = "./keystore.jks"
+          test "$(dirname "$(realpath android/app/keystore.jks)")" = "$(realpath android/app)"
+          test -x "$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          command -v adb >/dev/null
+          command -v keytool >/dev/null
+          command -v jarsigner >/dev/null
+          command -v jar >/dev/null
+          keytool -list -keystore android/app/keystore.jks -storepass "$STORE_PASSWORD" -alias upload >/dev/null
+          mkdir -p "$RUNNER_TEMP/signing-preflight"
+          printf 'Atrium signing preflight\n' > "$RUNNER_TEMP/signing-preflight/payload.txt"
+          (cd "$RUNNER_TEMP/signing-preflight" && jar --create --file payload.jar payload.txt)
+          jarsigner -keystore android/app/keystore.jks -storepass "$STORE_PASSWORD" -keypass "$KEY_PASSWORD" -signedjar "$RUNNER_TEMP/signing-preflight/signed.jar" "$RUNNER_TEMP/signing-preflight/payload.jar" upload >/dev/null
+          jarsigner -verify "$RUNNER_TEMP/signing-preflight/signed.jar" >/dev/null
+          echo "Preflight Firebase, Android tools, paths and real signing: OK"
       - run: flutter pub get
       - run: flutter build apk --release --build-number=${{ github.run_number }}
       - name: Verify APK
