@@ -120,6 +120,8 @@ jobs:
           disable-animations: true
           script: |
             adb install -r build/app/outputs/flutter-apk/Atrium.apk
+            adb shell pm grant net.lefil.atrium android.permission.CAMERA || true
+            adb shell pm grant net.lefil.atrium android.permission.RECORD_AUDIO || true
             adb shell am force-stop net.lefil.atrium
             adb shell monkey -p net.lefil.atrium 1
             sleep 30
