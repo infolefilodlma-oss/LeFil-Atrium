@@ -217,6 +217,11 @@ class HumHub {
     await SecureStorageService.clearSecureStorageOnReinstall();
     SystemChrome.setSystemUIOverlayStyle(
       const SystemUiOverlayStyle(
+        // Atrium uses a dark purple edge-to-edge surface. Keep status-bar
+        // notification/system icons light and explicit on Android 15+.
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark,
         systemNavigationBarColor: Colors.transparent,
         systemNavigationBarDividerColor: Colors.transparent,
       ),
