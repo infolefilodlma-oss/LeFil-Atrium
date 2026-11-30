@@ -26,6 +26,10 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
+      - name: Restore Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-cleanup: on-success
       - name: Prepare Android tools
         uses: android-actions/setup-android@v3
         with:
