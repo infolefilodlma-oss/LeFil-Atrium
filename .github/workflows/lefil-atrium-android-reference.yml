@@ -30,6 +30,8 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           packages: 'platform-tools build-tools;35.0.0'
+      - name: Prepare project NDK
+        run: sdkmanager "ndk;28.2.13676358"
       - name: Install Firebase configuration
         env:
           FIREBASE_CONFIG_B64: ${{ secrets.FIREBASE_GOOGLE_SERVICES_JSON_BASE64 }}
