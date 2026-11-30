@@ -24,22 +24,42 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           channel: stable
           cache: true
-      - name: Install Firebase placeholder
+      - name: Install Firebase configuration
         run: |
+          if [ -z "${{ secrets.FIREBASE_GOOGLE_SERVICES_JSON_BASE64 }}" ]; then
+            echo "::error::FIREBASE_GOOGLE_SERVICES_JSON_BASE64 is required; refusing a non-functional placeholder build."
+            exit 1
+          fi
           mkdir -p android/app
-          cat > android/app/google-services.json <<'JSON'
-          {"project_info":{"project_number":"000000000000","project_id":"humhub-reference-placeholder","storage_bucket":"humhub-reference-placeholder.appspot.com"},"client":[{"client_info":{"mobilesdk_app_id":"1:000000000000:android:0000000000000000000000","android_client_info":{"package_name":"net.lefil.atrium"}},"oauth_client":[],"api_key":[{"current_key":"APlaceholder-not-a-real-api-key00000000"}],"services":{"appinvite_service":{"other_platform_oauth_client":[]}}}],"configuration_version":"1"}
-          JSON
+          echo -n "${{ secrets.FIREBASE_GOOGLE_SERVICES_JSON_BASE64 }}" | base64 --decode > android/app/google-services.json
+          test "$(jq -r '.client[0].client_info.android_client_info.package_name' android/app/google-services.json)" = "net.lefil.atrium"
+      - name: Configure release signing
+        run: |
+          if [ -z "${{ secrets.PLAYSTORE_STORE_PASSWORD }}" ] || \
+             [ -z "${{ secrets.PLAYSTORE_KEY_PASSWORD }}" ] || \
+             [ -z "${{ secrets.PLAYSTORE_KEYSTORE_BASE64 }}" ]; then
+            echo "::error::Release signing secrets are required for a distributable APK."
+            exit 1
+          fi
+          echo -n "${{ secrets.PLAYSTORE_KEYSTORE_BASE64 }}" | base64 --decode > android/app/keystore.jks
+          {
+            echo "storePassword=${{ secrets.PLAYSTORE_STORE_PASSWORD }}"
+            echo "keyPassword=${{ secrets.PLAYSTORE_KEY_PASSWORD }}"
+            echo "keyAlias=upload"
+            echo "storeFile=./app/keystore.jks"
+          } > android/key.properties
       - run: flutter pub get
       - run: flutter build apk --release --build-number=${{ github.run_number }}
       - name: Verify APK
         run: |
           test -s build/app/outputs/flutter-apk/app-release.apk
-          sha256sum build/app/outputs/flutter-apk/app-release.apk | tee build/app/outputs/flutter-apk/app-release.apk.sha256
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose build/app/outputs/flutter-apk/app-release.apk
+          sha256sum build/app/outputs/flutter-apk/app-release.apk | tee build/app/outputs/flutter-apk/Atrium.apk.sha256
+          cp build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/Atrium.apk
       - uses: actions/upload-artifact@v4
         with:
           name: lefil-atrium-android-reference-${{ github.run_number }}
           path: |
-            build/app/outputs/flutter-apk/app-release.apk
-            build/app/outputs/flutter-apk/app-release.apk.sha256
+            build/app/outputs/flutter-apk/Atrium.apk
+            build/app/outputs/flutter-apk/Atrium.apk.sha256
           retention-days: 7
