@@ -30,6 +30,15 @@
 - Obstacle : les copies locales ciblées ne contiennent ni manifeste de version HumHub ni version `fcm-push`; ces versions restent non établies et ne sont pas inventées. La validation fonctionnelle des notifications et de la visioconférence reste aux étapes 04–05.
 - Verdict : étape 01 RÉALISÉE pour la sanctuarisation et l'architecture observée, non VALIDÉE fonctionnellement. Aucun développement, installation, compilation ou changement de production effectué.
 
+## Étape 02 — installation HumHub active — 2026-12-01
+- Vérification directe en lecture seule de l'installation active : `/var/www/humhub`, servie par `atrium.le-fil.net`; aucun accès aux anciennes copies locales utilisé.
+- Module de notifications actif et lisible : `fcm-push` version `2.2.12`, manifeste compatible HumHub `1.18`; le code contient la configuration Web API Key/App ID/VAPID, l'enregistrement de token et le service worker Firebase.
+- Module de visioconférence actif et lisible : `jitsi-meet` version `1.2.4`; route `/conference/<name>` vers `jitsi-meet/room/open`, chargement `external_api.js` et `JitsiMeetExternalAPI` confirmés.
+- Routes actives vérifiées en lecture seule : manifeste PWA HTTP 200, service worker PWA HTTP 200, route Jitsi HTTP 200 avec redirection vers l'authentification pour une session anonyme, liste des notifications HTTP 200 avec authentification requise.
+- Compatibilité Apple : HTTPS, manifeste `display=standalone`, portée service worker `/`, et intégration FCM existants. Adaptation strictement indispensable identifiée : aucune modification de code ou de production à ce stade ; les étapes suivantes doivent vérifier l'autorisation de notification déclenchée par geste utilisateur et le parcours authentifié caméra/microphone.
+- Version HumHub non établie : `php protected/yii version` échoue avant exécution utile, d'abord sur la route inexistante puis sur `custom_pages` (`humhub\\modules\\rest\\components\\BaseContentController` absent). Aucun numéro n'est déduit et aucune correction n'est appliquée.
+- Verdict : étape 02 RÉALISÉE pour l'inventaire direct et la compatibilité structurelle, non VALIDÉE fonctionnellement sur iPhone/iPad. Obstacles reportés aux étapes 04–05 : accès authentifié/appareil Apple et clarification de la version HumHub active.
+
 Objectif : GOALS.md. Plan : PLANS.md. Étape active : 01. Le chantier natif Apple est arrêté et son historique est conservé. Aucun pourcentage de réussite fonctionnelle ne doit être déduit de ce décompte.
 
 | ID | État | Preuve / résultat |

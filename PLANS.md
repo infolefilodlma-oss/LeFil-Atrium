@@ -10,6 +10,9 @@ Le chantier natif Apple ci-dessous est conservé comme historique, non comme pla
 ### Preuves de l'étape 01 — 2026-12-01
 La vérification en lecture seule confirme une PWA HumHub existante : manifeste dynamique `web/pwa-manifest`, affichage `standalone`, service worker dynamique avec portée `/`, extension `afterServiceWorkerRegistration` et code Firebase Messaging/`notificationclick`. Le projet Firebase local réutilisable est `humhub-lefil` pour Android. Les versions HumHub et `fcm-push` ne sont pas présentes dans les copies locales ciblées ; elles restent à relever par un accès autorisé avant l'étape notifications. La visioconférence est historiquement raccordée à `/jitsi-meet/room/open`, sans nouvelle session authentifiée. Aucun code, package, production, Android, Windows ou compilation n'a été modifié.
 
+### Preuves de l'étape 02 — 2026-12-01
+L'installation active `/var/www/humhub` a été inspectée directement et uniquement en lecture seule. `fcm-push` est en version 2.2.12 et `jitsi-meet` en version 1.2.4. Les mécanismes PWA, FCM et Jitsi sont présents ; les routes manifeste, service worker et Jitsi répondent. Le CLI HumHub ne permet pas d'obtenir la version, car le bootstrap rencontre `custom_pages` et la classe REST manquante. Aucune adaptation n'est indispensable structurellement avant les recettes Apple ; les vérifications à venir doivent porter sur geste utilisateur pour les notifications et permissions caméra/microphone sur parcours authentifié. Aucun changement de production n'est autorisé dans ce lot.
+
 | ID | Résultat observable | Porte de sortie |
 |---|---|---|
 | 01 | Acquis sanctuarisés et compatibilité Apple de la PWA établie | État Git, sauvegarde, architecture PWA, prérequis notifications/visio et limites documentés |
