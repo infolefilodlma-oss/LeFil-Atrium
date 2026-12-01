@@ -2,6 +2,11 @@ name: LeFil Atrium iOS development
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - ios-atrium-development
+    paths:
+      - '.github/workflows/lefil-atrium-ios-development.yml'
 
 concurrency:
   group: lefil-atrium-ios-development
