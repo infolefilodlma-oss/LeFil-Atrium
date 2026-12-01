@@ -25,3 +25,14 @@
 Vérifier l'actualité des sources pour toute nouvelle décision. Ajouter date, raison, preuve, impact, rollback à tout nouvel arbitrage. Ne pas effacer les acquis.
 
 - Référence du contrôle de périmètre iOS : 3d569b93ed1a7795f320d02a6058a9f897c85c7c, ancêtre confirmé de a6943d3. Le SHA APK 9db8f6a demeure la référence de livraison, distincte du point de départ de la branche. Premier contrôle CI 46710109874 : échec légitime sur différences historiques hors chantier ; correction de la base seule.
+
+## Acquis historiques transférés depuis AGENTS.md
+v20 ceaf39f5d3f6b680d9b5c6647816c287c42846ce : réception FCM et ouverture du contenu confirmées par l'utilisateur. Préserver enregistrement et reprise après échec, projet humhub-lefil, package net.lefil.atrium, certificat, LDAP, identité graphique et Poppins. Aucun nouveau projet Firebase, modification serveur superflue, dépense supplémentaire ni rétrogradation SDK.
+
+## Chantier C07 — cadre Android
+Référence contractuelle : comportement WhatsApp et schéma validé. Barres supérieure et inférieure neutres adaptées au mode clair/sombre; aucun fond mauve imposé, icônes lisibles; zone applicative entièrement entre les barres, aucun texte/bouton derrière elles, dont Discussions Webradio. Préserver les couleurs internes et notifications.
+v23 00b7cc56b46358ed58a11e3ab9ac74436a5b24cf : échec visuel utilisateur. v24 9339d807b05832bf06b05cea2f6a2dc7b0a0ec42, run 46515984214 : test intermédiaire non validé, SafeArea(bottom:false) toujours présent. Capitaliser ses preuves, ne pas livrer comme conforme.
+Comparer lib/pages/web_view.dart, lib/flavored/web_view.f.dart et lib/util/web_view_global_controller.dart. Le standard appelle setWebViewSafeAreaPadding, le personnalisé v24 non. Examiner les mécanismes natifs et web, éviter double compensation. Aucune marge arbitraire ni bricolage des boutons. Vérifier SDK 36, clavier, écrans d'accueil et contenus, navigation trois boutons et gestuelle, modes clair/sombre. Mesurer les limites effectives de la WebView et zones système. Utiliser l'émulateur GitHub existant; une capture de démarrage seule est insuffisante. Test final Samsung nécessaire.
+Sources : https://github.com/humhub/app/issues/293 ; https://github.com/humhub/app/pull/295/files (ancienne rétrogradation SDK à ne pas reproduire) ; https://github.com/humhub/app/pull/305/files ; https://github.com/humhub/humhub/pull/7562/files ; https://developer.android.com/develop/ui/views/layout/edge-to-edge ; https://docs.flutter.dev/ui/adaptive-responsive/safearea-mediaquery .
+
+- 2026-12-01 : AGENTS.md réduit à un point d'entrée ; procédure transférée intégralement dans PLANS.md et acquis dans DECISIONS.md. Référence de retour arrière : c428a090d2b51d560c1f2e805034827e58cf9e27. Aucun changement de l'objectif ni du code applicatif.

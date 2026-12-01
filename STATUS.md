@@ -26,3 +26,7 @@ Date UTC ; étape active ; objectif inchangé ; résultat attendu ; actions rée
 
 ## Contrôle de gouvernance
 Run 46710109874 : contrôle exécuté sur Ubuntu, échec sur deux différences Android antérieures au chantier iOS (android/settings.gradle et workflow Android). Comparaison GitHub du point de départ réel 3d569b93ed1a7795f320d02a6058a9f897c85c7c vers a6943d3 : aucun fichier Android modifié. Corriger la référence de comparaison, sans modifier Android ni neutraliser le contrôle. Protection serveur master : lecture refusée HTTP 403 ; aucun ruleset visible. Vérification administrative à réaliser.
+
+- Contrôle corrigé 46710314093 : succès confirmé par GitHub. https://github.com/infolefilodlma-oss/LeFil-Atrium/actions/runs/46710314093
+- Protection master : champ GitHub protected=false constaté ; aucune protection administrative activée par cette intervention.
+- Réorganisation documentaire : AGENTS.md devient un point d'entrée, règles et acquis conservés. Étape active 04 inchangée.

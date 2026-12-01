@@ -18,6 +18,15 @@ def main():
     for name in ("AGENTS.md", "GOALS.md", "PLANS.md", "STATUS.md", "ACCEPTANCE.md", "DECISIONS.md"):
         if not (ROOT / name).is_file() or not (ROOT / name).read_text().strip():
             errors.append("Référentiel absent : " + name)
+    entry = (ROOT / "AGENTS.md").read_text() if (ROOT / "AGENTS.md").is_file() else ""
+    if len([line for line in entry.splitlines() if line.strip()]) > 15:
+        errors.append("AGENTS.md doit rester un point d'entrée court.")
+    for name in ("GOALS.md", "PLANS.md", "STATUS.md", "ACCEPTANCE.md", "DECISIONS.md", "tools/check_pilotage.py"):
+        if name not in entry:
+            errors.append("Référence manquante dans AGENTS.md : " + name)
+    for name, heading in (("PLANS.md", "Protocole permanent transféré"), ("DECISIONS.md", "Acquis historiques transférés")):
+        if not (ROOT / name).is_file() or heading not in (ROOT / name).read_text():
+            errors.append("Section de référence absente : " + name)
     status = (ROOT / "STATUS.md").read_text() if (ROOT / "STATUS.md").is_file() else ""
     rows = re.findall(r"^\| (0[1-7]) \| (À FAIRE|EN COURS|RÉALISÉ|VALIDÉ|ÉCHOUÉ|BLOQUÉ) \| (.+?) \|$", status, re.M)
     if [r[0] for r in rows] != [f"{i:02}" for i in range(1, 8)]:

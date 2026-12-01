@@ -23,3 +23,20 @@ Après réception de 06, examiner les voies légitimes de distribution native et
 
 ## Méthode d'exécution par lot
 État initial et SHA ; SDD ; mécanismes existants ; documentation officielle et REX ciblés ; faisabilité ; assertions ATDD ; auto-attaque du plan/diff ; sauvegarde proportionnée ; rollback ; correction minimale ; tests et preuves ; mise à jour STATUS ; passage uniquement après validation. En cas d'échec, traiter la cause réelle dans le lot et ne pas recommencer les étapes précédentes.
+
+## Protocole permanent transféré depuis AGENTS.md
+Méthode obligatoire : SDD, ATDD, contrôles automatisés bloquants, auto-attaque et non-régression. Un seul objectif fonctionnel à la fois.
+
+1. Lire les instructions applicables, CLAUDE.md si présent, les acquis et le plan courant. Identifier l'environnement réel et le commit exécuté.
+2. SDD : spécifier le résultat observable, le périmètre et les critères mesurables avant modification. Tenir un plan unique versionné avec les preuves et décisions; ne pas multiplier les prompts.
+3. Examiner d'abord les mécanismes existants, le code exact, la documentation officielle correspondant aux versions, les correctifs et retours d'expérience des développeurs. Distinguer preuves et hypothèses.
+4. ATDD : définir les tests avant correction, démontrer le défaut, vérifier la disponibilité des moyens de test, puis démontrer sa disparition.
+5. Auto-attaquer le plan et le diff : incompatibilités, erreurs, chemins, doubles traitements, sécurité, régressions et faisabilité. Traiter les lacunes avant de poursuivre.
+6. Établir la référence, sauvegarde ciblée hors arborescence web si nécessaire, rollback vérifiable. Préserver permissions et propriétaires. Ne pas écraser les travaux concurrents.
+7. Appliquer le changement minimal justifié. Contrôler le diff, effectuer analyse statique et tests pertinents. Aucun contournement des échecs.
+8. Compilation Android exclusivement GitHub Actions, jamais sur VPS. Déclenchement manuel unique, exécutions sérialisées. Vérifier branche, SHA, absence de build concurrent, disponibilité des outils. Contrôles bloquants avant build final : dépendances, chemins, SDK/NDK, Firebase réel, package, test réel de clé privée, analyse statique et tests pertinents. Aucun secret affiché. Pas de relance identique sans cause établie.
+9. Vérifier APK, version, package, certificat, SHA-256. Tester exactement l'APK produit. Examiner réellement les captures et mesures; leur existence ne prouve pas la conformité. Ne livrer que l'APK testé, nommé Atrium.apk. Conserver la référence précédente.
+10. Poursuivre jusqu'au résultat ou au blocage réel sans sollicitation évitable. Documenter preuves, limites, rollback et unique intervention humaine indispensable. Ne pas prétendre avoir testé le téléphone. Aucun autre chantier avant clôture.
+
+## Règles de pilotage transférées depuis AGENTS.md
+Lire GOALS.md, PLANS.md, STATUS.md, ACCEPTANCE.md et DECISIONS.md avant toute action. GOALS fixe l'objectif ; PLANS est le seul plan ; ACCEPTANCE définit les preuves ; STATUS porte les résultats ; DECISIONS conserve les acquis. Ne pas redéfinir le chantier. Contrôler dépôt, branche, SHA, état local et exécutions concurrentes avant écriture. Si mauvais dépôt, retrouver ou cloner le dépôt correct hors arborescence web. Appliquer le protocole ci-dessus sans recommencer les diagnostics acquis. Un seul lot actif ; résoudre les obstacles dans ce lot. Mettre à jour STATUS.md après chaque changement significatif, avec preuves, verdict, prochaine action du plan. Toute validation exige les preuves définies dans ACCEPTANCE.md. Exécuter python3 tools/check_pilotage.py avant toute livraison. Ne pas contourner les contrôles ni modifier leur définition pour obtenir un succès. Ne pas modifier master, les tags ou les fichiers Android dans ce chantier. Aucun nouveau paiement, aucune démarche Apple sans autorisation. Toute modification d'objectif exige décision explicite de l'utilisateur. Un changement de méthode interne motivé ne change pas l'objectif. Le pilote lit les preuves GitHub avant chaque ordre ; ne pas inventer d'état ni multiplier les prompts.

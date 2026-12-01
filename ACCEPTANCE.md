@@ -17,3 +17,6 @@ Exécuter python3 tools/check_pilotage.py depuis la racine Git. En CI utiliser -
 
 ## Non-régression
 Référence Android publiée v0.1.0, APK Atrium.apk, SHA de référence 9db8f6a37b790c2a435019745a27dafad4e2584c. Aucun changement Android, workflow Android, tags, secrets Android, VPS ou production. Si un fichier Dart commun doit changer, justifier le besoin, prévoir tests ciblés Android et obtenir la preuve de non-régression avant réception. Préserver les données de production, utiliser compte de recette autorisé ; aucun message ou publication réelle sans accord.
+
+## Contrôle du point d'entrée
+AGENTS.md doit rester court (15 lignes non vides au maximum), référencer les cinq documents et le contrôle exécutable. Les procédures résident dans PLANS.md ; les acquis dans DECISIONS.md. Le script vérifie ces références et la présence des sections transférées. Ne pas confondre réussite documentaire et recette applicative.
