@@ -1,0 +1,24 @@
+Atrium — correction ciblée du bloc d'installation HumHub
+
+Installation active : /var/www/humhub
+Fichier : protected/modules/messenger-contacts/Events.php
+Point : onDashboardContentBeforeRun() -> renderAtriumV6() -> ATRIUMHTML
+Sélecteur : .lefil-atrium-pwa-install
+
+Sauvegarde avant modification :
+/home/philippea/backups/atrium-installation-20261201T02/Events.php.before
+SHA-256 avant : 81345a930d0d9957250ea0dd35c16d7e8a32451499c02cc394d2566183d5282c
+SHA-256 après : 8de8463a9f65a48fd2c72e965be054586d15b532a531a5b4bef2e5903dd0cd40
+
+Modification autorisée :
+- remplacer les cinq pictogrammes/libellés par quatre SVG non cliquables ;
+- conserver le titre et le lien unique vers https://atrium.le-fil.net/installation-atrium.html ;
+- limiter les styles à .lefil-atrium-pwa-install ;
+- supprimer le halo permanent, garder le focus visible et une zone tactile de 44 px.
+
+Contrôles : php -l réussi ; HTML public vérifié ; captures avant/après 320, 360,
+390, 430, 768 et 1280 px dans la sauvegarde. Aucun service redémarré.
+
+Rollback : sudo install -o humhub -g www-data -m 640
+/home/philippea/backups/atrium-installation-20261201T02/Events.php.before
+/var/www/humhub/protected/modules/messenger-contacts/Events.php

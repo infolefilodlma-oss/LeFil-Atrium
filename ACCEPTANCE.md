@@ -15,6 +15,12 @@ Avant chaque lot : assertions testables, environnement réel, SHA, fichiers auto
 ## Parcours d'installation actif
 Le bloc d'accueil doit contenir exactement le titre contractuel, quatre pictogrammes non cliquables sans libellé individuel et un seul lien « Installer Atrium » vers `/installation-atrium.html`. La page commune doit exposer des instructions distinctes pour Android, Windows, Mac, iPhone et iPad. Les essais physiques Apple différés ne sont jamais déclarés réussis.
 
+## Preuves de correction du bloc d'accueil — 2026-12-01
+- Source active confirmée : `/var/www/humhub/protected/modules/messenger-contacts/Events.php`, `renderAtriumV6()` / `ATRIUMHTML`, sélecteur `.lefil-atrium-pwa-install`.
+- HTML servi vérifié : titre exact, quatre pictogrammes SVG sur une rangée, aucun libellé Windows/Mac/Android/iPhone/iPad, un seul bouton vers `https://atrium.le-fil.net/installation-atrium.html`.
+- PHP syntaxiquement valide ; captures avant/après produites aux largeurs 320, 360, 390, 430, 768 et 1280 dans `/home/philippea/backups/atrium-installation-20261201T02/captures/`. Aucun débordement horizontal observé sur les captures examinées.
+- Sauvegarde et rollback vérifiables hors web ; propriétaire `humhub:www-data` et mode `640` conservés. Cette preuve technique ne vaut pas réception esthétique utilisateur ni validation des essais Apple.
+
 ## Contrôles exécutables
 Exécuter `python3 tools/check_pilotage.py` depuis la racine Git. Le contrôle vérifie la présence des référentiels, leur état et les modifications Android ; il ne remplace pas les tests PWA. Aucun statut VALIDÉ sans preuve explicite (URL ou référence de test dans STATUS). Aucun contrôle ne doit être désactivé. Ne pas modifier les critères pour faire passer un échec. La protection serveur de master doit être vérifiée séparément avec les droits d'administration appropriés ; aucune déclaration de protection sans preuve. En l'absence de protection serveur, interdiction contractuelle de fusion ou push master demeure.
 

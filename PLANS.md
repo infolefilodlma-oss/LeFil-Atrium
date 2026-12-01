@@ -13,7 +13,7 @@ Le périmètre actif est limité au bloc d'accueil et à `/installation-atrium.h
 | ID | Résultat | État |
 |---|---|---|
 | 01 | Référence, sauvegarde et mécanismes identifiés | RÉALISÉ |
-| 02 | Bloc réduit à quatre pictogrammes et un bouton | BLOQUÉ — source active non identifiée |
+| 02 | Bloc réduit à quatre pictogrammes et un bouton | RÉALISÉ — source et rendu contrôlés |
 | 03 | Page commune finalisée | RÉALISÉ — iPhone/iPad séparés, réception visuelle à poursuivre |
 | 04 | Cinq parcours contrôlés | EN COURS — essais physiques Apple différés |
 | 05 | Notifications et visioconférence contrôlées | À FAIRE |
@@ -21,6 +21,11 @@ Le périmètre actif est limité au bloc d'accueil et à `/installation-atrium.h
 | 07 | Livraison et synchronisation | À FAIRE |
 
 Sauvegarde ciblée : `/home/philippea/backups/atrium-installation-20261201/`. Retour arrière : restaurer les fichiers concernés depuis ce répertoire.
+
+### Correction ciblée du bloc — 2026-12-01
+Le point d'injection actif est confirmé dans `/var/www/humhub/protected/modules/messenger-contacts/Events.php`, via `onDashboardContentBeforeRun()` → `renderAtriumV6()` → heredoc `ATRIUMHTML`, sélecteur `.lefil-atrium-pwa-install`. La correction minimale remplace les cinq pictogrammes/libellés par quatre SVG homogènes et ajuste uniquement les styles du bloc : compacité, présence visuelle, absence de halo permanent, focus accessible et zone tactile de 44 px. Le bouton conserve l'URL `/installation-atrium.html`.
+
+Sauvegarde et diff : `/home/philippea/backups/atrium-installation-20261201T02/`. `php -l` a réussi ; le HTML public expose exactement quatre pictogrammes et aucun ancien libellé ; les captures avant/après couvrent 320, 360, 390, 430, 768 et 1280 px. Aucun service n'a été redémarré. Rollback : réinstaller `Events.php.before` avec `humhub:www-data`, mode `640`. La réception esthétique utilisateur et les essais Apple restent distincts de cette réalisation technique.
 
 ### Preuves de l'étape 01 — 2026-12-01
 La vérification en lecture seule confirme une PWA HumHub existante : manifeste dynamique `web/pwa-manifest`, affichage `standalone`, service worker dynamique avec portée `/`, extension `afterServiceWorkerRegistration` et code Firebase Messaging/`notificationclick`. Le projet Firebase local réutilisable est `humhub-lefil` pour Android. Les versions HumHub et `fcm-push` ne sont pas présentes dans les copies locales ciblées ; elles restent à relever par un accès autorisé avant l'étape notifications. La visioconférence est historiquement raccordée à `/jitsi-meet/room/open`, sans nouvelle session authentifiée. Aucun code, package, production, Android, Windows ou compilation n'a été modifié.

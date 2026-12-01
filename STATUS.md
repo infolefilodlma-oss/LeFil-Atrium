@@ -39,12 +39,12 @@
 - Version HumHub non établie : `php protected/yii version` échoue avant exécution utile, d'abord sur la route inexistante puis sur `custom_pages` (`humhub\\modules\\rest\\components\\BaseContentController` absent). Aucun numéro n'est déduit et aucune correction n'est appliquée.
 - Verdict : étape 02 RÉALISÉE pour l'inventaire direct et la compatibilité structurelle, non VALIDÉE fonctionnellement sur iPhone/iPad. Obstacles reportés aux étapes 04–05 : accès authentifié/appareil Apple et clarification de la version HumHub active.
 
-Objectif : GOALS.md. Plan : PLANS.md. Étape active : 02. Le chantier natif Apple est arrêté et son historique est conservé. Aucun pourcentage de réussite fonctionnelle ne doit être déduit de ce décompte.
+Objectif : GOALS.md. Plan : PLANS.md. Étape active : 04. Le chantier natif Apple est arrêté et son historique est conservé. Aucun pourcentage de réussite fonctionnelle ne doit être déduit de ce décompte.
 
 | ID | État | Preuve / résultat |
 |---|---|---|
 | 01 | RÉALISÉ | Référence, sauvegarde ciblée et mécanismes actifs identifiés |
-| 02 | BLOQUÉ | Source active du bloc non identifiée ; module lefil-atrium désactivé et aucune occurrence dans les sources/tables inspectées |
+| 02 | RÉALISÉ | Bloc corrigé dans `messenger-contacts/Events.php`, quatre pictogrammes, bouton et rendu contrôlés |
 | 03 | RÉALISÉ | Page d'installation modifiée uniquement pour distinguer iPhone et iPad ; JS et destination contrôlés |
 | 04 | À FAIRE | APK conservé, lien HTTP 200, cinq parcours documentés ; essais physiques Apple différés |
 | 05 | À FAIRE | Notifications et visioconférence |
@@ -84,6 +84,15 @@ Objectif : GOALS.md. Plan : PLANS.md. Étape active : 02. Le chantier natif Appl
 - Parcours visio préparé : route active `/index.php?r=jitsi-meet%2Froom%2Fopen&name=atrium` répond HTTP 200 et demande l'authentification en session anonyme ; la route applicative `/conference/<name>` et l'API Jitsi sont présentes côté HumHub.
 - Parcours Apple unique à exécuter sur appareil : installer depuis la page commune, ouvrir la PWA, se connecter, activer les notifications par geste, vérifier réception et ouverture d'une notification, ouvrir la visio Atrium, accepter caméra/microphone, vérifier l'appel et le retour à la PWA.
 - Résultat : étapes 05 et 06 préparées, non validées. Aucun changement de page, production, code, Android ou Windows ; aucune compilation déclenchée.
+
+## Correction ciblée du bloc d'installation — 2026-12-01
+- Étape 02 RÉALISÉE techniquement, étape 04 active et toujours non validée pour les essais physiques Apple.
+- Point d'injection confirmé sur l'installation active : `/var/www/humhub/protected/modules/messenger-contacts/Events.php`, événement `onDashboardContentBeforeRun()`, méthode `renderAtriumV6()`, heredoc `ATRIUMHTML`, bloc `.lefil-atrium-pwa-install`.
+- Sauvegarde avant modification : `/home/philippea/backups/atrium-installation-20261201T02/Events.php.before`, SHA-256 `81345a930d0d9957250ea0dd35c16d7e8a32451499c02cc394d2566183d5282c` ; diff ciblé : `Events.php.diff` dans le même répertoire. Rollback : réinstaller ce fichier avec propriétaire `humhub:www-data`, mode `640`.
+- Modification effectivement déployée : quatre SVG violets non cliquables (ordinateur fixe, portable, tablette, smartphone), suppression des libellés système, titre conservé, bouton unique et destination exacte `https://atrium.le-fil.net/installation-atrium.html`; styles limités au bloc, hauteur tactile minimale 44 px, halo supprimé, focus visible conservé.
+- Prévalidation : `php -l` réussi ; fichier actif après déploiement SHA-256 `8de8463a9f65a48fd2c72e965be054586d15b532a531a5b4bef2e5903dd0cd40`, propriétaire et mode préservés.
+- HTML public vérifié : quatre pictogrammes, aucun ancien libellé, un bouton avec destination exacte. Captures avant/après produites aux largeurs 320, 360, 390, 430, 768 et 1280 dans `/home/philippea/backups/atrium-installation-20261201T02/captures/`; examen visuel 390 et 1280 réalisé, sans débordement observé.
+- Non-régression : seul `Events.php` a été modifié dans HumHub ; page d'installation, Android, Windows, PWA, notifications, visioconférence, base de données et services restent inchangés ; aucun service redémarré et aucune compilation lancée. Réception esthétique utilisateur encore à recueillir.
 
 ## Format obligatoire de mise à jour
 Date UTC ; étape active ; objectif inchangé ; résultat attendu ; actions réellement exécutées ; SHA/run/artefact/tests ; verdict ; non-régression ; prochaine action du plan ; intervention humaine uniquement si indispensable. Les statuts sont À FAIRE, EN COURS, RÉALISÉ, VALIDÉ, ÉCHOUÉ, BLOQUÉ. RÉALISÉ n'est pas VALIDÉ. Pour VALIDÉ fournir des preuves vérifiables et satisfaire ACCEPTANCE. Conserver l'historique des échecs et décisions. Ne pas écrire de secret.
