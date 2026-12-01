@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+
+root=$(git rev-parse --show-toplevel)
+remote=$(git -C "$root" remote get-url atrium-official 2>/dev/null || true)
+case "$remote" in
+  https://github.com/infolefilodlma-oss/LeFil-Atrium.git|git@github.com:infolefilodlma-oss/LeFil-Atrium.git) ;;
+  *) echo "Atrium: dépôt officiel absent ou incohérent" >&2; exit 1 ;;
+esac
+
+branch=$(git -C "$root" symbolic-ref --short HEAD 2>/dev/null || true)
+[ "$branch" = "ios-atrium-development" ] || { echo "Atrium: commit interdit hors ios-atrium-development" >&2; exit 1; }
+
+if git -C "$root" diff --cached --name-only | awk 'index($0,"android/")==1 || (index($0,".github/workflows/")==1 && tolower($0) ~ /android/) { print; bad=1 } END { exit bad }'; then :; else
+  echo "Atrium: modification Android interdite dans ce chantier" >&2; exit 1
+fi
+
+python3 "$root/tools/check_pilotage.py"

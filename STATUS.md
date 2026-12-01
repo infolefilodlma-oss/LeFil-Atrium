@@ -30,3 +30,13 @@ Run 46710109874 : contrôle exécuté sur Ubuntu, échec sur deux différences A
 - Contrôle corrigé 46710314093 : succès confirmé par GitHub. https://github.com/infolefilodlma-oss/LeFil-Atrium/actions/runs/46710314093
 - Protection master : champ GitHub protected=false constaté ; aucune protection administrative activée par cette intervention.
 - Réorganisation documentaire : AGENTS.md devient un point d'entrée, règles et acquis conservés. Étape active 04 inchangée.
+
+## Réception du dispositif de pilotage — 2026-12-01
+- Dépôt VPS réutilisé : `/home/philippea/atrium-app` ; remote officiel `https://github.com/infolefilodlma-oss/LeFil-Atrium.git` via `atrium-official` ; branche `ios-atrium-development`.
+- SHA de réception : `dc5f66ebec14532bbe2eb90e479b0723a83c3ade` ; contrôle `python3 tools/check_pilotage.py` réussi.
+- Fichiers de pilotage présents : AGENTS.md, GOALS.md, PLANS.md, STATUS.md, ACCEPTANCE.md, DECISIONS.md, tools/check_pilotage.py et `.github/workflows/atrium-pilotage.yml`.
+- Hooks versionnés `.githooks/pre-commit` et `.githooks/pre-push` installés par `core.hooksPath=.githooks`; aucun hook actif préexistant n’a été écrasé.
+- Recette locale : conformes pre-commit/pre-push acceptés ; dépôt incomplet, mauvaise branche, modification Android et push master refusés.
+- Protection GitHub master effectivement activée : revue obligatoire, check `pilotage`, historique linéaire, conversations résolues, administrateurs inclus, force-push et suppression interdits.
+- Non-régression : aucun fichier Android, de production web ou de compilation iOS modifié ; compilation iOS non lancée.
+- Retour arrière ciblé : supprimer `core.hooksPath` de la configuration locale, retirer `.githooks/`, et restaurer la protection master précédente uniquement via l’API GitHub après validation administrative.

@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+
+root=$(git rev-parse --show-toplevel)
+remote_url=$(git -C "$root" remote get-url atrium-official 2>/dev/null || true)
+case "$remote_url" in
+  https://github.com/infolefilodlma-oss/LeFil-Atrium.git|git@github.com:infolefilodlma-oss/LeFil-Atrium.git) ;;
+  *) echo "Atrium: dépôt officiel absent ou incohérent" >&2; exit 1 ;;
+esac
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -n "$remote_ref" ] || continue
+  case "$remote_ref" in
+    refs/heads/master) echo "Atrium: push interdit vers master" >&2; exit 1 ;;
+  esac
+  case "$local_ref" in
+    refs/heads/ios-atrium-development)
+      python3 "$root/tools/check_pilotage.py" ;;
+  esac
+done
