@@ -3,6 +3,9 @@
 ## Résultat final
 Une PWA Atrium existante, utilisant https://atrium.le-fil.net/, installable sur iPhone, iPad et Mac, avec notifications et visioconférence validées. Préserver l'APK Android publié et la PWA Windows validée. Conserver une page commune d'installation. Aucun développement natif Apple ne doit reprendre.
 
+## Objectif actif — finalisation du parcours d'installation
+Finaliser exclusivement le bloc « Retrouvez Atrium sur vos appareils » et la page commune d'installation. Le bloc doit contenir le titre exact, quatre pictogrammes violets non cliquables sur une seule rangée et le seul bouton orange « Installer Atrium ». La page doit distinguer Android, Windows, Mac, iPhone et iPad sans promesse non vérifiée. Aucun autre élément de l'accueil, Android, Windows ou service HumHub ne doit être modifié.
+
 ## Périmètre
 Réutiliser la PWA Atrium existante et les mécanismes HumHub existants pour authentification, notifications et visioconférence. Vérifier d'abord la compatibilité Apple, puis appliquer uniquement les adaptations nécessaires. Aucun changement Android, Windows validé, HumHub production ou arborescence web de production. Aucun nouveau service, paiement, prestataire ou projet Firebase sans décision explicite. Ne pas modifier master ni publier une version non reçue.
 

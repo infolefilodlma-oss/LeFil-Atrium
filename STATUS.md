@@ -39,17 +39,17 @@
 - Version HumHub non établie : `php protected/yii version` échoue avant exécution utile, d'abord sur la route inexistante puis sur `custom_pages` (`humhub\\modules\\rest\\components\\BaseContentController` absent). Aucun numéro n'est déduit et aucune correction n'est appliquée.
 - Verdict : étape 02 RÉALISÉE pour l'inventaire direct et la compatibilité structurelle, non VALIDÉE fonctionnellement sur iPhone/iPad. Obstacles reportés aux étapes 04–05 : accès authentifié/appareil Apple et clarification de la version HumHub active.
 
-Objectif : GOALS.md. Plan : PLANS.md. Étape active : 04. Le chantier natif Apple est arrêté et son historique est conservé. Aucun pourcentage de réussite fonctionnelle ne doit être déduit de ce décompte.
+Objectif : GOALS.md. Plan : PLANS.md. Étape active : 02. Le chantier natif Apple est arrêté et son historique est conservé. Aucun pourcentage de réussite fonctionnelle ne doit être déduit de ce décompte.
 
 | ID | État | Preuve / résultat |
 |---|---|---|
-| 01 | RÉALISÉ | Référentiel sanctuarisé ; PWA existante, service worker/FCM, Firebase local et preuve historique Jitsi relevés ; versions HumHub/fcm-push et tests fonctionnels restent à établir |
-| 02 | RÉALISÉ | Installation active inspectée ; PWA, FCM 2.2.12 et Jitsi 1.2.4 compatibles structurellement, version HumHub non exposée par le CLI défaillant |
-| 03 | RÉALISÉ | Aucune adaptation indispensable identifiée ; aucun changement applicatif ou production requis |
-| 04 | EN COURS | Contrôles automatiques FCM réussis ; réception Apple réelle encore à démontrer |
-| 05 | À FAIRE | Parcours Jitsi préparé ; validation caméra/microphone et appel réel à effectuer |
-| 06 | À FAIRE | Page commune d'installation vérifiée en lecture seule ; validation utilisateur à effectuer |
-| 07 | À FAIRE | Réception générale PWA |
+| 01 | RÉALISÉ | Référence, sauvegarde ciblée et mécanismes actifs identifiés |
+| 02 | BLOQUÉ | Source active du bloc non identifiée ; module lefil-atrium désactivé et aucune occurrence dans les sources/tables inspectées |
+| 03 | RÉALISÉ | Page d'installation modifiée uniquement pour distinguer iPhone et iPad ; JS et destination contrôlés |
+| 04 | À FAIRE | APK conservé, lien HTTP 200, cinq parcours documentés ; essais physiques Apple différés |
+| 05 | À FAIRE | Notifications et visioconférence |
+| 06 | À FAIRE | Réception visuelle et non-régression |
+| 07 | À FAIRE | Livraison documentaire |
 
 ## Preuves directes
 - https://github.com/infolefilodlma-oss/LeFil-Atrium/actions/runs/46698226949
@@ -58,7 +58,16 @@ Objectif : GOALS.md. Plan : PLANS.md. Étape active : 04. Le chantier natif Appl
 - master avant création du référentiel : 3d569b93ed1a7795f320d02a6058a9f897c85c7c
 
 ## Prochaine action
-Étape 04 : exécuter le test réel sur iPhone/iPad avec PWA installée, session authentifiée et notification HumHub déclenchée ; ne pas déclarer validé sans réception observée.
+Étape 02 : identifier la source active du bloc d'accueil ou obtenir l'autorisation ciblée nécessaire ; ne pas modifier le cœur HumHub ni la base par conjecture.
+
+## Réorientation — parcours d'installation — 2026-12-01
+- Référence : dépôt `/home/philippea/atrium-app`, branche `ios-atrium-development`, SHA initial `5bfeb7482e834f586fe934c7309f4281e62dd570`; hooks et protections conservés.
+- Sauvegarde ciblée hors web : `/home/philippea/backups/atrium-installation-20261201/`, avec fichiers concernés, HTML de référence et captures aux largeurs 390/1280.
+- Bloc de référence : titre exact, cinq pictogrammes/libellés Windows, Mac, Android, iPhone, iPad et lien unique `https://atrium.le-fil.net/installation-atrium.html`.
+- Tentative ciblée sur l'extension existante non effective : `lefil-atrium` n'est pas activé dans `module_enabled`; après redémarrage complet de PHP, le bloc servi reste inchangé. Les modifications de l'extension ont été restaurées aux SHA `f4f760a1...` et `b39809c0...`.
+- Blocage réel étape 02 : source du bloc présent dans la réponse active mais absente du module, des fichiers applicatifs inspectés et des tables textuelles actives. Aucun changement du cœur ou de la base n'est engagé.
+- Page d'installation effective : parcours `iphone` et `ipad` séparés, APK et lien officiel conservés. Tests : HTTP 200, lien APK HTTP 200, JavaScript syntaxiquement valide.
+- Non-régression : aucune modification Android, Windows, Firebase, notifications, visioconférence ou compilation. Rollback : restaurer `installation-atrium.html.before`, les deux fichiers du module et le patch versionné `patches/atrium-installation-page-20261201.patch`.
 
 ## Étape 03 clôturée et étape 04 — notifications Apple — 2026-12-01
 - Aucune adaptation indispensable identifiée à l'étape 02 : étape 03 clôturée sans modification.

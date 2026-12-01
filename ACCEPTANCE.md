@@ -12,6 +12,9 @@ Avant chaque lot : assertions testables, environnement réel, SHA, fichiers auto
 | 06 | Page commune d'installation claire, liens et instructions vérifiés sur Android, Windows, iPhone, iPad et Mac |
 | 07 | Réception utilisateur, SHA publié, rollback, absence de régression et aucune publication non autorisée |
 
+## Parcours d'installation actif
+Le bloc d'accueil doit contenir exactement le titre contractuel, quatre pictogrammes non cliquables sans libellé individuel et un seul lien « Installer Atrium » vers `/installation-atrium.html`. La page commune doit exposer des instructions distinctes pour Android, Windows, Mac, iPhone et iPad. Les essais physiques Apple différés ne sont jamais déclarés réussis.
+
 ## Contrôles exécutables
 Exécuter `python3 tools/check_pilotage.py` depuis la racine Git. Le contrôle vérifie la présence des référentiels, leur état et les modifications Android ; il ne remplace pas les tests PWA. Aucun statut VALIDÉ sans preuve explicite (URL ou référence de test dans STATUS). Aucun contrôle ne doit être désactivé. Ne pas modifier les critères pour faire passer un échec. La protection serveur de master doit être vérifiée séparément avec les droits d'administration appropriés ; aucune déclaration de protection sans preuve. En l'absence de protection serveur, interdiction contractuelle de fusion ou push master demeure.
 

@@ -1,0 +1,9 @@
+--- a/var/www/humhub/installation-atrium.html
++++ b/var/www/humhub/installation-atrium.html
+@@
+-<button class="choice" data-key="apple"><span class="icon" aria-hidden="true">●</span>Apple — iPhone et iPad</button>
++<button class="choice" data-key="iphone"><span class="icon" aria-hidden="true">●</span>iPhone — Safari</button><button class="choice" data-key="ipad"><span class="icon" aria-hidden="true">●</span>iPad — Safari</button>
+@@
+-'apple':['Installer Atrium sur iPhone et iPad','●','apple','Ouvrez l’accueil Atrium dans Safari, sur votre iPhone ou votre iPad.','Touchez « Partager », puis « Ajouter à l’écran d’accueil ».','Si l’option est proposée, activez « Ouvrir comme application web », puis touchez « Ajouter ».','L’icône Atrium apparaît sur l’écran d’accueil. Il s’agit de l’installation web provisoire, pas de l’application iOS native.']
++'iphone':['Installer Atrium sur iPhone','●','apple','Ouvrez l’accueil Atrium dans Safari, sur votre iPhone.','Touchez « Partager », puis « Ajouter à l’écran d’accueil ».','Si l’option est proposée, activez « Ouvrir comme application web », puis touchez « Ajouter ».','L’icône Atrium apparaît sur l’écran d’accueil.'],
++'ipad':['Installer Atrium sur iPad','●','apple','Ouvrez l’accueil Atrium dans Safari, sur votre iPad.','Touchez « Partager », puis « Ajouter à l’écran d’accueil ».','Si l’option est proposée, activez « Ouvrir comme application web », puis touchez « Ajouter ».','L’icône Atrium apparaît sur l’écran d’accueil.']

@@ -7,6 +7,21 @@ Le run CI iOS `46724770419` doit être annulé ; l'API GitHub était temporairem
 
 Le chantier natif Apple ci-dessous est conservé comme historique, non comme plan actif. Le nouveau plan PWA est l'unique séquence exécutable. STATUS.md indique l'unique étape active. Aucun changement de séquence ni saut de recette sans arbitrage explicite.
 
+## Plan actif — finalisation du parcours d'installation — 2026-12-01
+Le périmètre actif est limité au bloc d'accueil et à `/installation-atrium.html`. Le bloc est servi dans la réponse HumHub, mais sa source active n'a pas été retrouvée dans le module `lefil-atrium` ni dans les tables textuelles inspectées ; ce module n'est pas activé dans `module_enabled`. Ne pas modifier le cœur HumHub ni la base par hypothèse.
+
+| ID | Résultat | État |
+|---|---|---|
+| 01 | Référence, sauvegarde et mécanismes identifiés | RÉALISÉ |
+| 02 | Bloc réduit à quatre pictogrammes et un bouton | BLOQUÉ — source active non identifiée |
+| 03 | Page commune finalisée | RÉALISÉ — iPhone/iPad séparés, réception visuelle à poursuivre |
+| 04 | Cinq parcours contrôlés | EN COURS — essais physiques Apple différés |
+| 05 | Notifications et visioconférence contrôlées | À FAIRE |
+| 06 | Réception visuelle et non-régression | À FAIRE |
+| 07 | Livraison et synchronisation | À FAIRE |
+
+Sauvegarde ciblée : `/home/philippea/backups/atrium-installation-20261201/`. Retour arrière : restaurer les fichiers concernés depuis ce répertoire.
+
 ### Preuves de l'étape 01 — 2026-12-01
 La vérification en lecture seule confirme une PWA HumHub existante : manifeste dynamique `web/pwa-manifest`, affichage `standalone`, service worker dynamique avec portée `/`, extension `afterServiceWorkerRegistration` et code Firebase Messaging/`notificationclick`. Le projet Firebase local réutilisable est `humhub-lefil` pour Android. Les versions HumHub et `fcm-push` ne sont pas présentes dans les copies locales ciblées ; elles restent à relever par un accès autorisé avant l'étape notifications. La visioconférence est historiquement raccordée à `/jitsi-meet/room/open`, sans nouvelle session authentifiée. Aucun code, package, production, Android, Windows ou compilation n'a été modifié.
 
