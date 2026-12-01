@@ -16,6 +16,9 @@ L'installation active `/var/www/humhub` a été inspectée directement et unique
 ### Étape 03 clôturée / pré-recette étape 04 — 2026-12-01
 Étape 03 clôturée sans modification : aucune adaptation indispensable n'a été identifiée. Le module actif `fcm-push 2.2.12` contient les correctifs iOS/PWA de permission au geste utilisateur et de service worker ; le worker public expose Firebase Messaging et `notificationclick`, et sa configuration Firebase est injectée. La syntaxe des scripts FCM est valide. La recette contractuelle reste obligatoirement réelle sur iPhone/iPad : PWA installée depuis l'écran d'accueil, permission accordée par clic, token enregistré, notification HumHub reçue en arrière-plan et ouverture vérifiée. Sans appareil/session authentifiée, l'étape 04 reste ouverte.
 
+### Préparation groupée des étapes 05–06 — 2026-12-01
+La page commune active `/installation-atrium.html` est accessible en HTTP 200 et décrit le parcours Apple Safari → Partager → Ajouter à l'écran d'accueil. La route Jitsi active répond et protège l'accès par authentification ; l'API externe et le module sont présents. Le parcours utilisateur unique à remettre sur appareil Apple est : installation, connexion, autorisation/réception de notification, ouverture du contenu, ouverture de la visioconférence, permissions caméra/microphone, appel et retour. Cette préparation ne vaut validation d'aucune étape et ne justifie aucune modification de production.
+
 | ID | Résultat observable | Porte de sortie |
 |---|---|---|
 | 01 | Acquis sanctuarisés et compatibilité Apple de la PWA établie | État Git, sauvegarde, architecture PWA, prérequis notifications/visio et limites documentés |

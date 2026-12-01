@@ -47,8 +47,8 @@ Objectif : GOALS.md. Plan : PLANS.md. Étape active : 04. Le chantier natif Appl
 | 02 | RÉALISÉ | Installation active inspectée ; PWA, FCM 2.2.12 et Jitsi 1.2.4 compatibles structurellement, version HumHub non exposée par le CLI défaillant |
 | 03 | RÉALISÉ | Aucune adaptation indispensable identifiée ; aucun changement applicatif ou production requis |
 | 04 | EN COURS | Contrôles automatiques FCM réussis ; réception Apple réelle encore à démontrer |
-| 05 | À FAIRE | Visioconférence à valider |
-| 06 | À FAIRE | Page commune d'installation à finaliser |
+| 05 | À FAIRE | Parcours Jitsi préparé ; validation caméra/microphone et appel réel à effectuer |
+| 06 | À FAIRE | Page commune d'installation vérifiée en lecture seule ; validation utilisateur à effectuer |
 | 07 | À FAIRE | Réception générale PWA |
 
 ## Preuves directes
@@ -68,6 +68,13 @@ Objectif : GOALS.md. Plan : PLANS.md. Étape active : 04. Le chantier natif Appl
 - Test réel préparé mais non exécutable ici : sur iPhone/iPad sous iOS/iPadOS 16.4+, ajouter `https://atrium.le-fil.net` à l'écran d'accueil, ouvrir la PWA, se connecter, cliquer « Enable Mobile notifications », accepter l'autorisation, puis déclencher une notification HumHub depuis un autre compte/session et vérifier bannière, écran verrouillé/centre de notifications, badge et ouverture du contenu.
 - Obstacle bloquant : aucune session authentifiée ni appareil Apple disponible dans cet environnement ; aucune réception effective ne peut être prouvée. La version HumHub reste également non déterminée, le CLI échouant au bootstrap sur `custom_pages`.
 - Verdict : étape 03 RÉALISÉE sans changement ; étape 04 EN COURS, non validée. Android, Windows, production et dépendances préservés.
+
+## Préparation groupée des essais Apple — étapes 05–06 — 2026-12-01
+- Étape 04 conservée EN ATTENTE de validation réelle sur Apple ; aucune réception de notification n'est déclarée.
+- Page commune active vérifiée en lecture seule : `https://atrium.le-fil.net/installation-atrium.html` répond HTTP 200, contient le manifeste PWA et le choix « Apple — iPhone et iPad ». Le parcours documenté est Safari → Partager → Ajouter à l'écran d'accueil → ouvrir Atrium.
+- Parcours visio préparé : route active `/index.php?r=jitsi-meet%2Froom%2Fopen&name=atrium` répond HTTP 200 et demande l'authentification en session anonyme ; la route applicative `/conference/<name>` et l'API Jitsi sont présentes côté HumHub.
+- Parcours Apple unique à exécuter sur appareil : installer depuis la page commune, ouvrir la PWA, se connecter, activer les notifications par geste, vérifier réception et ouverture d'une notification, ouvrir la visio Atrium, accepter caméra/microphone, vérifier l'appel et le retour à la PWA.
+- Résultat : étapes 05 et 06 préparées, non validées. Aucun changement de page, production, code, Android ou Windows ; aucune compilation déclenchée.
 
 ## Format obligatoire de mise à jour
 Date UTC ; étape active ; objectif inchangé ; résultat attendu ; actions réellement exécutées ; SHA/run/artefact/tests ; verdict ; non-régression ; prochaine action du plan ; intervention humaine uniquement si indispensable. Les statuts sont À FAIRE, EN COURS, RÉALISÉ, VALIDÉ, ÉCHOUÉ, BLOQUÉ. RÉALISÉ n'est pas VALIDÉ. Pour VALIDÉ fournir des preuves vérifiables et satisfaire ACCEPTANCE. Conserver l'historique des échecs et décisions. Ne pas écrire de secret.
