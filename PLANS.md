@@ -8,14 +8,16 @@ Le run CI iOS `46724770419` doit être annulé ; l'API GitHub était temporairem
 Le chantier natif Apple ci-dessous est conservé comme historique, non comme plan actif. Le nouveau plan PWA est l'unique séquence exécutable. STATUS.md indique l'unique étape active. Aucun changement de séquence ni saut de recette sans arbitrage explicite.
 
 ## Plan actif — finalisation du parcours d'installation — 2026-12-01
+Installation multinavigateur : un seul bouton d'accueil vers /installation-atrium.html ; sur cette page, installation native directe dès que disponible (beforeinstallprompt capturé et prompt() sur geste utilisateur pour Chromium), sinon instruction minimale spécifique au mécanisme natif Safari ou Firefox selon OS/version. Ne jamais promettre une installation silencieuse ni simuler un événement natif. Android : APK publié inchangé. Détecter les capacités et l'état installé lorsque observable ; aucun tutoriel inutile ni changement de navigateur imposé si une voie native existe. Tester Chrome, Edge, Safari et Firefox ; distinguer essais réels, contrôles structurels et essais différés.
+Ce tableau est l'unique plan exécutable. Les anciens tableaux et preuves ci-dessous sont historiques, non prescriptifs. Étape active 03 : vérifier et corriger le parcours direct sur la page commune, sans reprendre le bloc 02.
 Le périmètre actif est limité au bloc d'accueil et à `/installation-atrium.html`. Le bloc est servi dans la réponse HumHub, mais sa source active n'a pas été retrouvée dans le module `lefil-atrium` ni dans les tables textuelles inspectées ; ce module n'est pas activé dans `module_enabled`. Ne pas modifier le cœur HumHub ni la base par hypothèse.
 
 | ID | Résultat | État |
 |---|---|---|
 | 01 | Référence, sauvegarde et mécanismes identifiés | RÉALISÉ |
 | 02 | Bloc réduit à quatre pictogrammes et un bouton | RÉALISÉ — source et rendu contrôlés |
-| 03 | Page commune finalisée | RÉALISÉ — iPhone/iPad séparés, réception visuelle à poursuivre |
-| 04 | Cinq parcours contrôlés | EN COURS — essais physiques Apple différés |
+| 03 | Page commune : installation directe multinavigateur | EN COURS — exigence directe à vérifier et rétablir |
+| 04 | Parcours navigateurs et appareils contrôlés | À FAIRE — essais physiques Apple différés |
 | 05 | Notifications et visioconférence contrôlées | À FAIRE |
 | 06 | Réception visuelle et non-régression | À FAIRE |
 | 07 | Livraison et synchronisation | À FAIRE |
@@ -41,6 +43,8 @@ L'installation active `/var/www/humhub` a été inspectée directement et unique
 
 ### Préparation groupée des étapes 05–06 — 2026-12-01
 La page commune active `/installation-atrium.html` est accessible en HTTP 200 et décrit le parcours Apple Safari → Partager → Ajouter à l'écran d'accueil. La route Jitsi active répond et protège l'accès par authentification ; l'API externe et le module sont présents. Le parcours utilisateur unique à remettre sur appareil Apple est : installation, connexion, autorisation/réception de notification, ouverture du contenu, ouverture de la visioconférence, permissions caméra/microphone, appel et retour. Cette préparation ne vaut validation d'aucune étape et ne justifie aucune modification de production.
+
+## Historique — ancien plan PWA (non exécutable)
 
 | ID | Résultat observable | Porte de sortie |
 |---|---|---|
