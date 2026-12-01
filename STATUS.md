@@ -18,6 +18,7 @@
 - Contrôles positifs : dépôt officiel, branche iOS de travail, contrôle documentaire réussi.
 - Contrôles négatifs conservés et actifs : dépôt incohérent, branche master, push master, référentiel incomplet et périmètre Android interdit.
 - Aucun code applicatif, Android, Windows, HumHub production ou compilation modifié ; aucun développement PWA commencé.
+- Annulation distante demandée via GitHub pour le run `46724770419`; dernier état API observé : `in_progress`, conclusion non encore publiée. Aucun nouveau workflow n'a été lancé.
 
 Objectif : GOALS.md. Plan : PLANS.md. Étape active : 01. Le chantier natif Apple est arrêté et son historique est conservé. Aucun pourcentage de réussite fonctionnelle ne doit être déduit de ce décompte.
 
