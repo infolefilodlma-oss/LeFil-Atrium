@@ -12,8 +12,10 @@ Avant chaque lot : assertions testables, environnement réel, SHA, fichiers auto
 | 06 | Page commune d'installation claire, liens et instructions vérifiés sur Android, Windows, iPhone, iPad et Mac |
 | 07 | Réception utilisateur, SHA publié, rollback, absence de régression et aucune publication non autorisée |
 
-## Parcours d'installation actif
-Le bloc d'accueil doit contenir exactement le titre contractuel, quatre pictogrammes non cliquables sans libellé individuel et un seul lien « Installer Atrium » vers `/installation-atrium.html`. La page commune doit exposer des instructions distinctes pour Android, Windows, Mac, iPhone et iPad. Les essais physiques Apple différés ne sont jamais déclarés réussis.
+## Parcours d'installation actif — critères prioritaires
+Installation multinavigateur : un seul bouton d'accueil vers /installation-atrium.html ; sur cette page, installation native directe dès que disponible (beforeinstallprompt capturé et prompt() sur geste utilisateur pour Chromium), sinon instruction minimale spécifique au mécanisme natif Safari ou Firefox selon OS/version. Ne jamais promettre une installation silencieuse ni simuler un événement natif. Android : APK publié inchangé. Détecter les capacités et l'état installé lorsque observable ; aucun tutoriel inutile ni changement de navigateur imposé si une voie native existe. Tester Chrome, Edge, Safari et Firefox ; distinguer essais réels, contrôles structurels et essais différés.
+ATDD : vérifier fenêtre native réelle Chrome/Edge en profil éligible non installé ; absence de prompt fictif ; repli Safari/Firefox adapté aux capacités réelles ; lien APK intact ; bloc et autres contenus inchangés. Les portes historiques ci-dessus ne remplacent pas ces critères.
+Le bloc d'accueil doit contenir exactement le titre contractuel, quatre pictogrammes non cliquables sans libellé individuel et un seul lien « Installer Atrium » vers `/installation-atrium.html`. La page commune doit privilégier l'installation directe et limiter les instructions aux cas où elle ne peut être déclenchée. Les essais physiques Apple différés ne sont jamais déclarés réussis.
 
 ## Preuves de correction du bloc d'accueil — 2026-12-01
 - Source active confirmée : `/var/www/humhub/protected/modules/messenger-contacts/Events.php`, `renderAtriumV6()` / `ATRIUMHTML`, sélecteur `.lefil-atrium-pwa-install`.
