@@ -47,6 +47,21 @@ Run 46710109874 : contrôle exécuté sur Ubuntu, échec sur deux différences A
 - Non-régression locale : vérification du diff et des fichiers de dépendances ; validation Dart complète réservée au runner CI, Flutter/Dart absents du VPS.
 - Prochaine action : commit contrôlé puis une seule nouvelle compilation CI sur le SHA corrigé ; étape 04 reste non validée jusqu'à artefact `.app` complet et preuves simulateur.
 
+## Nouvelle compilation étape 04 — 2026-12-01
+- Commit publié : `8d9698f160f665373b7dcb0a5166d35df4343c4d` ; hook pre-push et contrôle de pilotage réussis.
+- Compilation unique déclenchée sur ce SHA : https://github.com/infolefilodlma-oss/LeFil-Atrium/actions/runs/46719010878
+- État observé : run `queued`, job macOS `142898968463` attribué mais aucun step terminé au moment de la mise à jour.
+- Verdict : correction livrée à CI ; étape 04 reste non validée tant que le runner n'a pas produit l'artefact `.app`, les tests simulateur et les preuves d'intégrité.
+
+## Contournement capacité runner — 2026-12-01
+- Run 46719010878 annulé après 15 minutes sans step exécuté ; annotation GitHub : job non acquis par un runner hosted, capacité macOS ARM.
+- REX vérifié : https://github.com/actions/runner-images/issues/15291
+- Documentation image vérifiée : https://github.com/actions/runner-images/blob/main/images/macos/macos-26-Readme.md ; Xcode 26.3 est disponible sur macOS 26.
+- Compatibilité vérifiée : Appetize exige un `.zip`/`.tar.gz` contenant un `.app` de simulateur et recommande ARM pour l'optimisation, sans l'imposer : https://docs.appetize.io/platform/app-management/uploading-apps/ios
+- Correction minimale préparée : `.github/workflows/lefil-atrium-ios-development.yml` passe de `macos-26` à `macos-26-intel`; Xcode 26.3, Flutter 3.47.0, dépendances et contrôles restent inchangés.
+- Non-régression : aucun code applicatif, fichier Android, dépendance ou production web modifié. Aucun paiement ni changement de prestataire.
+- Prochaine action : contrôle du diff, commit contrôlé, puis une seule exécution CI sur la catégorie Intel ; vérifier l'architecture de l'artefact avant toute recette Appetize.
+
 ## Réception du dispositif de pilotage — 2026-12-01
 - Dépôt VPS réutilisé : `/home/philippea/atrium-app` ; remote officiel `https://github.com/infolefilodlma-oss/LeFil-Atrium.git` via `atrium-official` ; branche `ios-atrium-development`.
 - SHA de réception : `dc5f66ebec14532bbe2eb90e479b0723a83c3ade` ; contrôle `python3 tools/check_pilotage.py` réussi.
