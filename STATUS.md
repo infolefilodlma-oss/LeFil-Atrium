@@ -10,6 +10,15 @@
 - Étape 04 native : ARRÊTÉE, sans déclaration de succès ni artefact supplémentaire.
 - Prochaine étape : produire une étude technique PWA/notifications/visioconférence pour validation, sans développement.
 
+## Réorientation publiée — 2026-12-01
+- Référentiel documentaire publié sur `ios-atrium-development` : SHA `14fa5cf59da5ec4f2749d90a6f27bd17ab08fb0`.
+- Remote GitHub : `https://github.com/infolefilodlma-oss/LeFil-Atrium.git`; branche VPS et branche distante concordantes après publication.
+- Sauvegarde préalable : `/home/philippea/backups/atrium-before-pwa-reorientation-20261201.bundle`.
+- Six Markdown réorientés ; protocole SDD, ATDD, auto-attaque, sauvegarde, rollback et non-régression conservés.
+- Contrôles positifs : dépôt officiel, branche iOS de travail, contrôle documentaire réussi.
+- Contrôles négatifs conservés et actifs : dépôt incohérent, branche master, push master, référentiel incomplet et périmètre Android interdit.
+- Aucun code applicatif, Android, Windows, HumHub production ou compilation modifié ; aucun développement PWA commencé.
+
 Objectif : GOALS.md. Plan : PLANS.md. Étape active : 01. Le chantier natif Apple est arrêté et son historique est conservé. Aucun pourcentage de réussite fonctionnelle ne doit être déduit de ce décompte.
 
 | ID | État | Preuve / résultat |
