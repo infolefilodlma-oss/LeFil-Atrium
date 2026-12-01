@@ -6,6 +6,8 @@ Une PWA Atrium existante, utilisant https://atrium.le-fil.net/, installable sur 
 ## Objectif actif — finalisation du parcours d'installation
 Finaliser exclusivement le bloc « Retrouvez Atrium sur vos appareils » et la page commune d'installation. Le bloc doit contenir le titre exact, quatre pictogrammes violets non cliquables sur une seule rangée et le seul bouton orange « Installer Atrium ». La page doit distinguer Android, Windows, Mac, iPhone et iPad sans promesse non vérifiée. Aucun autre élément de l'accueil, Android, Windows ou service HumHub ne doit être modifié.
 
+Exigence permanente d'installation mult navigateur : exploiter d'abord les capacités réelles du navigateur. Si `beforeinstallprompt` et `prompt()` sont disponibles, le bouton déclenche directement l'installation native, quel que soit le navigateur compatible. Sinon, afficher uniquement l'instruction native indispensable au système et au navigateur concernés : Edge/Chrome, Safari macOS, Safari iPhone/iPad, Firefox Windows ou autre mécanisme natif disponible. Android conserve le téléchargement direct de l'APK publié. Ne jamais afficher un tutoriel générique lorsqu'une installation directe est possible.
+
 ## Périmètre
 Réutiliser la PWA Atrium existante et les mécanismes HumHub existants pour authentification, notifications et visioconférence. Vérifier d'abord la compatibilité Apple, puis appliquer uniquement les adaptations nécessaires. Aucun changement Android, Windows validé, HumHub production ou arborescence web de production. Aucun nouveau service, paiement, prestataire ou projet Firebase sans décision explicite. Ne pas modifier master ni publier une version non reçue.
 

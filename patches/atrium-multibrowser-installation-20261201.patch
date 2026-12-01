@@ -1,0 +1,16 @@
+Atrium — installation mult navigateur
+
+Fichier actif : /var/www/humhub/installation-atrium.html
+Sauvegarde : /home/philippea/backups/atrium-installation-20261201T03/installation-atrium.html.before
+SHA-256 après : e0e34829f80b7aca9f2f35d10c4c6b10244c5a6291de82e0278cee1968429054
+
+Correction : utiliser beforeinstallprompt/prompt() dès que le navigateur expose
+ces capacités, sans dépendre de son nom. Sinon conserver seulement le repli
+vers l'installation native adaptée : Safari macOS, Safari iPhone/iPad, Firefox
+Windows ou autre navigateur. appinstalled nettoie l'état différé. APK Android
+inchangé.
+
+Contrôles : syntaxe JavaScript, HTML servi, présence des parcours natifs et
+captures 390/1280 px. Aucun accueil, service, dépendance ou compilation modifié.
+
+Rollback : restaurer la sauvegarde avec propriétaire humhub:www-data et mode 640.

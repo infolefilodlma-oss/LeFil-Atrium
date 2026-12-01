@@ -15,6 +15,9 @@ Avant chaque lot : assertions testables, environnement réel, SHA, fichiers auto
 ## Parcours d'installation actif
 Le bloc d'accueil doit contenir exactement le titre contractuel, quatre pictogrammes non cliquables sans libellé individuel et un seul lien « Installer Atrium » vers `/installation-atrium.html`. La page commune doit exposer des instructions distinctes pour Android, Windows, Mac, iPhone et iPad. Les essais physiques Apple différés ne sont jamais déclarés réussis.
 
+### Installation mult navigateur — critère bloquant
+La page commune doit tester une capacité d'installation réelle, et non le seul nom du navigateur. Avec `beforeinstallprompt` et `prompt()`, un clic déclenche directement l'installation native et aucun tutoriel n'est ouvert. Sans ces API, la page affiche seulement le mécanisme natif requis par le parcours : Safari macOS « Ajouter au Dock », Safari iPhone/iPad « Ajouter à l'écran d'accueil », Firefox Windows « Applications web » si disponible, ou l'instruction native du navigateur concerné. Android conserve le téléchargement direct de l'APK. Toute absence d'API doit être testée comme repli, sans promesse d'installation.
+
 ## Preuves de correction du bloc d'accueil — 2026-12-01
 - Source active confirmée : `/var/www/humhub/protected/modules/messenger-contacts/Events.php`, `renderAtriumV6()` / `ATRIUMHTML`, sélecteur `.lefil-atrium-pwa-install`.
 - HTML servi vérifié : titre exact, quatre pictogrammes SVG sur une rangée, aucun libellé Windows/Mac/Android/iPhone/iPad, un seul bouton vers `https://atrium.le-fil.net/installation-atrium.html`.

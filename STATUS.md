@@ -94,6 +94,14 @@ Objectif : GOALS.md. Plan : PLANS.md. Étape active : 04. Le chantier natif Appl
 - HTML public vérifié : quatre pictogrammes, aucun ancien libellé, un bouton avec destination exacte. Captures avant/après produites aux largeurs 320, 360, 390, 430, 768 et 1280 dans `/home/philippea/backups/atrium-installation-20261201T02/captures/`; examen visuel 390 et 1280 réalisé, sans débordement observé.
 - Non-régression : seul `Events.php` a été modifié dans HumHub ; page d'installation, Android, Windows, PWA, notifications, visioconférence, base de données et services restent inchangés ; aucun service redémarré et aucune compilation lancée. Réception esthétique utilisateur encore à recueillir.
 
+## Installation mult navigateur — 2026-12-01
+- Objectif sanctuarisé : minimum de manipulations sur une page commune, sans reconstruction de l'accueil ni compilation.
+- Fichier actif modifié : `/var/www/humhub/installation-atrium.html`, sauvegarde `/home/philippea/backups/atrium-installation-20261201T03/installation-atrium.html.before`.
+- Correction : le clic exploite désormais `beforeinstallprompt` et `prompt()` dès que ces capacités existent, indépendamment du nom du navigateur ; l'événement `appinstalled` nettoie l'état. Sans capacité programmatique, les instructions natives existantes restent spécifiques à Safari macOS, Safari iPhone/iPad et Firefox Windows. Le téléchargement APK Android reste inchangé.
+- Contrôles : JavaScript syntaxiquement valide avant et après publication ; HTML servi contrôlé ; captures de la page produites à 390 et 1280 px ; bloc d'accueil recontrôlé avec quatre pictogrammes et aucun ancien libellé.
+- Preuve de production : SHA-256 après `e0e34829f80b7aca9f2f35d10c4c6b10244c5a6291de82e0278cee1968429054`, propriétaire `humhub:www-data`, mode `640`. Aucun service redémarré, aucune dépendance, Android, Windows, PWA, notification, visioconférence ou compilation modifiés.
+- Limite : la réception native réelle nécessite des navigateurs/appareils correspondants ; elle n'est pas déclarée validée par la seule présence des API. Rollback : restaurer le fichier sauvegardé avec ses permissions.
+
 ## Format obligatoire de mise à jour
 Date UTC ; étape active ; objectif inchangé ; résultat attendu ; actions réellement exécutées ; SHA/run/artefact/tests ; verdict ; non-régression ; prochaine action du plan ; intervention humaine uniquement si indispensable. Les statuts sont À FAIRE, EN COURS, RÉALISÉ, VALIDÉ, ÉCHOUÉ, BLOQUÉ. RÉALISÉ n'est pas VALIDÉ. Pour VALIDÉ fournir des preuves vérifiables et satisfaire ACCEPTANCE. Conserver l'historique des échecs et décisions. Ne pas écrire de secret.
 
