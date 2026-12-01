@@ -31,6 +31,22 @@ Run 46710109874 : contrôle exécuté sur Ubuntu, échec sur deux différences A
 - Protection master : champ GitHub protected=false constaté ; aucune protection administrative activée par cette intervention.
 - Réorganisation documentaire : AGENTS.md devient un point d'entrée, règles et acquis conservés. Étape active 04 inchangée.
 
+## Reprise étape 04 — 2026-12-01
+- SHA exécuté : `de6da9c4db86f6922fc58611e3adc2671926b699` sur `ios-atrium-development`.
+- Préflight local : impossible et interdit par le plan ; le VPS ne fournit ni Flutter ni Xcode.
+- Run CI unique déclenché après les deux échecs de capacité précédents : https://github.com/infolefilodlma-oss/LeFil-Atrium/actions/runs/46716052075
+- État observé : `queued`, job macOS `142888304050`, aucun step de build exécuté au moment de cette mise à jour.
+- Verdict : étape 04 toujours BLOQUÉE ; aucun `.app`, test simulateur ou artefact ne peut être déclaré.
+- Non-régression : aucun fichier Android, production web ou code applicatif modifié ; compilation locale non lancée.
+- Prochaine action : attendre le résultat de ce run unique ; analyser les logs et artefacts s'il démarre, sans relance identique.
+
+## Correction étape 04 — 2026-12-01
+- Échec constaté : run CI 46716052075, SHA `de6da9c4db86f6922fc58611e3adc2671926b699`, échec de compilation signalé dans `lib/util/extensions.dart:110`.
+- Correction appliquée exclusivement : `distinctBy<Key>(Key Function(E element) by)` devient `distinctBy<K>(K Function(E element) by)` ; corps de méthode et logique fonctionnelle inchangés.
+- Contrôles avant CI : `python3 tools/check_pilotage.py` réussi ; diff limité à cette signature et aux présents journaux de pilotage ; aucune dépendance modifiée.
+- Non-régression locale : vérification du diff et des fichiers de dépendances ; validation Dart complète réservée au runner CI, Flutter/Dart absents du VPS.
+- Prochaine action : commit contrôlé puis une seule nouvelle compilation CI sur le SHA corrigé ; étape 04 reste non validée jusqu'à artefact `.app` complet et preuves simulateur.
+
 ## Réception du dispositif de pilotage — 2026-12-01
 - Dépôt VPS réutilisé : `/home/philippea/atrium-app` ; remote officiel `https://github.com/infolefilodlma-oss/LeFil-Atrium.git` via `atrium-official` ; branche `ios-atrium-development`.
 - SHA de réception : `dc5f66ebec14532bbe2eb90e479b0723a83c3ade` ; contrôle `python3 tools/check_pilotage.py` réussi.
