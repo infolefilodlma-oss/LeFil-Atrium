@@ -20,11 +20,21 @@
 - Aucun code applicatif, Android, Windows, HumHub production ou compilation modifié ; aucun développement PWA commencé.
 - Annulation distante demandée via GitHub pour le run `46724770419`; dernier état API observé : `in_progress`, conclusion non encore publiée. Aucun nouveau workflow n'a été lancé.
 
+## Étape 01 — vérification locale PWA — 2026-12-01
+- État Git vérifié : dépôt `/home/philippea/atrium-app`, branche `ios-atrium-development`, HEAD `8254fdd5d92cb727b2b7afd62375fe08cb6156e3`; aucun processus Flutter, Xcode, CocoaPods ou simulateur actif.
+- `python3 tools/check_pilotage.py` réussi. Les répertoires non suivis `patches/` et `windows/` sont préexistants et conservés ; aucun fichier Android, Windows ou production n'a été modifié.
+- PWA de production observée en lecture seule : HTTPS, manifeste HumHub `/index.php?r=web%2Fpwa-manifest%2Findex` avec `display=standalone`, icônes 48–512 px et `start_url`; service worker `/index.php?r=web%2Fpwa-service-worker%2Findex...` enregistré avec portée `/`; callback `afterServiceWorkerRegistration` réservé aux modules comme `fcm-push`.
+- Service worker public : intégration Firebase Messaging et traitement `notificationclick` présents. Cela établit l'architecture existante, pas une réception sur appareil Apple.
+- Firebase local vérifié sans secret : projet `humhub-lefil`, projet numérique `914666467884`, package Android `net.lefil.atrium`. Aucun fichier iOS Firebase n'est présent dans le dépôt ; aucune configuration n'a été modifiée.
+- Visioconférence : preuve historique locale de la route HumHub `/jitsi-meet/room/open` et du module Jitsi Meet conservée dans `/home/philippea/c04-sanctuarisation-20261130/`; aucun nouveau parcours authentifié de production n'a été lancé.
+- Obstacle : les copies locales ciblées ne contiennent ni manifeste de version HumHub ni version `fcm-push`; ces versions restent non établies et ne sont pas inventées. La validation fonctionnelle des notifications et de la visioconférence reste aux étapes 04–05.
+- Verdict : étape 01 RÉALISÉE pour la sanctuarisation et l'architecture observée, non VALIDÉE fonctionnellement. Aucun développement, installation, compilation ou changement de production effectué.
+
 Objectif : GOALS.md. Plan : PLANS.md. Étape active : 01. Le chantier natif Apple est arrêté et son historique est conservé. Aucun pourcentage de réussite fonctionnelle ne doit être déduit de ce décompte.
 
 | ID | État | Preuve / résultat |
 |---|---|---|
-| 01 | EN COURS | Référentiel et historique natif à sanctuariser ; arrêt local vérifié, état Git à publier |
+| 01 | RÉALISÉ | Référentiel sanctuarisé ; PWA existante, service worker/FCM, Firebase local et preuve historique Jitsi relevés ; versions HumHub/fcm-push et tests fonctionnels restent à établir |
 | 02 | À FAIRE | Compatibilité Apple de la PWA existante à établir sans modification |
 | 03 | À FAIRE | Adaptations strictement nécessaires après validation technique |
 | 04 | À FAIRE | Notifications à valider |
@@ -39,7 +49,7 @@ Objectif : GOALS.md. Plan : PLANS.md. Étape active : 01. Le chantier natif Appl
 - master avant création du référentiel : 3d569b93ed1a7795f320d02a6058a9f897c85c7c
 
 ## Prochaine action
-Étape 01 : publier la réorientation documentaire et la sauvegarde de référence. Ne lancer aucune compilation ni développement PWA avant validation de la solution technique.
+Étape 02 : établir la compatibilité Apple de la PWA existante et ses limites, sans modifier la production ni commencer le développement PWA.
 
 ## Format obligatoire de mise à jour
 Date UTC ; étape active ; objectif inchangé ; résultat attendu ; actions réellement exécutées ; SHA/run/artefact/tests ; verdict ; non-régression ; prochaine action du plan ; intervention humaine uniquement si indispensable. Les statuts sont À FAIRE, EN COURS, RÉALISÉ, VALIDÉ, ÉCHOUÉ, BLOQUÉ. RÉALISÉ n'est pas VALIDÉ. Pour VALIDÉ fournir des preuves vérifiables et satisfaire ACCEPTANCE. Conserver l'historique des échecs et décisions. Ne pas écrire de secret.

@@ -7,6 +7,9 @@ Le run CI iOS `46724770419` doit être annulé ; l'API GitHub était temporairem
 
 Le chantier natif Apple ci-dessous est conservé comme historique, non comme plan actif. Le nouveau plan PWA est l'unique séquence exécutable. STATUS.md indique l'unique étape active. Aucun changement de séquence ni saut de recette sans arbitrage explicite.
 
+### Preuves de l'étape 01 — 2026-12-01
+La vérification en lecture seule confirme une PWA HumHub existante : manifeste dynamique `web/pwa-manifest`, affichage `standalone`, service worker dynamique avec portée `/`, extension `afterServiceWorkerRegistration` et code Firebase Messaging/`notificationclick`. Le projet Firebase local réutilisable est `humhub-lefil` pour Android. Les versions HumHub et `fcm-push` ne sont pas présentes dans les copies locales ciblées ; elles restent à relever par un accès autorisé avant l'étape notifications. La visioconférence est historiquement raccordée à `/jitsi-meet/room/open`, sans nouvelle session authentifiée. Aucun code, package, production, Android, Windows ou compilation n'a été modifié.
+
 | ID | Résultat observable | Porte de sortie |
 |---|---|---|
 | 01 | Acquis sanctuarisés et compatibilité Apple de la PWA établie | État Git, sauvegarde, architecture PWA, prérequis notifications/visio et limites documentés |
