@@ -1,5 +1,9 @@
 # État de référence — 2026-12-01
 
+## État actif prioritaire
+Étape active : 03 — EN COURS. Bloc 02 RÉALISÉ selon les preuves du commit 0b2981e3d932b75e17910ec00b5c54c3a3d67e65 ; réception esthétique non déclarée. Parcours direct multinavigateur à vérifier/corriger selon GOALS et ACCEPTANCE. Les états antérieurs ci-dessous sont historiques. Aucun changement de production effectué par cette mise à jour documentaire. Synchronisation VPS et contrôle local à effectuer avant intervention.
+
+
 ## Arrêt immédiat du natif iOS — 2026-12-01
 - Décision : arrêter le développement et la compilation natifs iOS ; ne lancer aucune nouvelle compilation.
 - Nouvelle cible : PWA Le Fil Atrium installable sur iPhone et iPad, avec notifications et visioconférence via les mécanismes HumHub existants.
