@@ -53,7 +53,7 @@ class NotificationChannel {
 
   static Future<NotificationChannel> getChannel() async {
     switch (GlobalPackageInfo.info.packageName) {
-      case 'com.humhub.app':
+      case 'net.lefil.atrium':
         logInfo('NotificationChannel: Using default channel');
         return const NotificationChannel();
       default:

@@ -233,7 +233,7 @@ class HumHub {
     );
     switch (GlobalPackageInfo.info.packageName) {
       // TODO RX1 bundle_id
-      case 'com.humhub.app':
+      case 'net.lefil.atrium':
         return const OpenerApp();
       default:
         await dotenv.load(fileName: "assets/.env");
