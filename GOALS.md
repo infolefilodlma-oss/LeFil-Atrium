@@ -1,10 +1,10 @@
-# Atrium — contrat d'objectif
+# Atrium — contrat d'objectif PWA
 
 ## Résultat final
-Une application native Flutter Atrium pour iPhone et iPad, utilisant https://atrium.le-fil.net/, fonctionnelle, testée et installable par les adhérents. Préserver la version Android validée. Priorité immédiate : fabriquer l'application iOS puis la tester. La distribution vient après la recette native ; aucune démarche administrative supplémentaire pendant la fabrication.
+Une PWA Atrium existante, utilisant https://atrium.le-fil.net/, installable sur iPhone, iPad et Mac, avec notifications et visioconférence validées. Préserver l'APK Android publié et la PWA Windows validée. Conserver une page commune d'installation. Aucun développement natif Apple ne doit reprendre.
 
 ## Périmètre
-Réutiliser le projet Flutter, ses composants iOS et les mécanismes de configuration existants. Identité Atrium, bundle net.lefil.atrium, partage, navigation, authentification, notifications, adaptation iPhone/iPad. Recette interactive Windows via Appetize si compatible et gratuite. Pas de PWA mobile de substitution, pas de réécriture, pas de modification VPS/production, pas de nouvelle application Firebase Android, pas de dépense sans autorisation. Ne pas modifier master ni publier une version non reçue.
+Réutiliser la PWA Atrium existante et les mécanismes HumHub existants pour authentification, notifications et visioconférence. Vérifier d'abord la compatibilité Apple, puis appliquer uniquement les adaptations nécessaires. Aucun changement Android, Windows validé, HumHub production ou arborescence web de production. Aucun nouveau service, paiement, prestataire ou projet Firebase sans décision explicite. Ne pas modifier master ni publier une version non reçue.
 
 ## Réception
-Les preuves techniques sont définies dans ACCEPTANCE.md. Une application simulateur n'est pas une application installable sur appareil physique. Le résultat final exige une voie de distribution effectivement vérifiée, une installation réelle et la réception utilisateur. Ne pas anticiper cette phase au détriment de la fabrication. Aucun objectif parallèle.
+Les preuves techniques sont définies dans ACCEPTANCE.md. Le résultat final exige l'installation PWA réelle sur iPhone/iPad/Mac, la validation des notifications et de la visioconférence, la page commune d'installation et la réception utilisateur. Aucune implémentation PWA ne commence avant validation de la solution technique. Aucun objectif parallèle.

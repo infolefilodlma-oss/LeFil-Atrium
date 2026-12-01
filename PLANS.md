@@ -1,24 +1,29 @@
-# Plan unique Atrium Apple
+# Plan unique Atrium PWA
 
-Ordre obligatoire. Les identifiants sont stables. STATUS.md indique l'unique étape active. Aucun changement de séquence ni saut de recette sans arbitrage explicite.
+## Décision d'arrêt du chantier natif iOS — 2026-12-01
+Le développement et la compilation natifs Apple sont arrêtés pour ce chantier. Ne lancer aucune nouvelle compilation, ne modifier aucun code natif et ne poursuivre aucune recette native. Le nouvel objectif contractuel est la PWA Atrium existante, installable sur iPhone, iPad et Mac, avec notifications et visioconférence en privilégiant les mécanismes HumHub existants. Aucun développement PWA ne commence avant validation explicite de la solution technique, de ses capacités et de ses limites. Android, Windows validé et HumHub production restent hors périmètre.
+
+Le run CI iOS `46724770419` doit être annulé ; l'API GitHub était temporairement indisponible pour cette opération (HTTP 403, rate limit). Vérifier son état avant toute reprise administrative, sans relancer de workflow.
+
+Le chantier natif Apple ci-dessous est conservé comme historique, non comme plan actif. Le nouveau plan PWA est l'unique séquence exécutable. STATUS.md indique l'unique étape active. Aucun changement de séquence ni saut de recette sans arbitrage explicite.
 
 | ID | Résultat observable | Porte de sortie |
 |---|---|---|
-| 01 | Architecture Flutter iOS existante identifiée | Référence Git et composants vérifiés |
-| 02 | Firebase iOS authentique configuré | Projet/bundle/app ID contrôlés, secret disponible |
-| 03 | Identité et configurations Atrium adaptées | Diff iOS, analyse statique, protection Android |
-| 04 | Bundle .app simulateur réellement compilé | SHA exact, architecture, intégrité, logs, artefact complet |
-| 05 | Application fonctionnelle sur iPhone et iPad virtuels | Assertions ATDD et captures examinées |
-| 06 | Recette interactive depuis Windows | Deux liens Appetize vérifiés, même build, réception utilisateur |
-| 07 | Installation native chez les adhérents | Distribution autorisée, signature et installation physique vérifiées |
+| 01 | Acquis sanctuarisés et compatibilité Apple de la PWA établie | État Git, sauvegarde, architecture PWA, prérequis notifications/visio et limites documentés |
+| 02 | Compatibilité Apple de la PWA existante vérifiée | Installation iPhone/iPad/Mac et mécanismes HumHub identifiés, sans code modifié |
+| 03 | Adaptations strictement nécessaires appliquées | Diff minimal, analyse, contrôles et non-régression validés |
+| 04 | Notifications validées | Permission, réception et ouverture vérifiées sur plateformes concernées |
+| 05 | Visioconférence validée | Caméra, microphone, permissions, appel et retour vérifiés |
+| 06 | Page commune d'installation finalisée | Parcours PWA commun, instructions et preuves vérifiés |
+| 07 | Réception générale PWA | Réception utilisateur, rollback et absence de régression documentés |
 
-## Exécution de l'étape active 04
+## Historique conservé — ancien plan natif Apple, arrêté
 Deux tentatives GitHub macOS ARM ont échoué avant exécution, dont le run 46719010878 annulé après quinze minutes ; le REX actions/runner-images#15291 confirme un problème de capacité. Le contournement minimal retenu est la catégorie standard gratuite `macos-26-intel`, sans changement de prestataire ni paiement. Le README officiel macOS 26 vérifie la disponibilité de Xcode 26.3 ; conserver Flutter 3.47.0 et les dépendances verrouillées. Appetize accepte les `.app` de simulateur compressées ; sa recommandation d'artefact ARM est une optimisation, donc le build Intel reste recevable pour validation simulateur et doit faire l'objet d'un contrôle explicite d'architecture avant transfert. Ne pas créer de compte ni engager de frais sans autorisation. Ne pas installer Xcode ou Flutter sur le VPS. Une seule compilation active, SHA immuable. Préflight Firebase, dépendances verrouillées, deux simulateurs, tests statiques et tests existants. Conserver le bundle complet avec permissions et liens symboliques dans une archive adaptée ; contrôler l'intégrité, le bundle ID, l'architecture et la plateforme simulateur. Ne pas déclarer la compilation réussie sur la seule présence d'une capture.
 
-## Étapes 05–06
+## Historique conservé — anciennes étapes 05–06
 Installer et lancer exactement le build de 04. Vérifier le chargement réel d'Atrium et la stabilité, pas seulement le lancement du processus. Tester les critères ACCEPTANCE. Utiliser Appetize pour la recette utilisateur Windows après contrôle du format, des appareils disponibles, du quota gratuit et de l'accès autorisé. Conserver une référence de version immuable. Ne pas demander une recompilation pour un simple transfert.
 
-## Étape 07
+## Historique conservé — ancienne étape 07
 Après réception de 06, examiner les voies légitimes de distribution native et leur faisabilité. Ne pas engager de nouvelle démarche administrative ni de paiement sans décision utilisateur. Vérifier signature, installation physique, mises à jour et notifications réelles. Préparer le lien d'installation seulement après validation. Android et production restent inchangés jusqu'à autorisation spécifique.
 
 ## Méthode d'exécution par lot

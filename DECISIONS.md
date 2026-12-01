@@ -1,7 +1,7 @@
 # Journal des décisions et acquis
 
 - Android v0.1.0 est sanctuarisé ; référence 9db8f6a37b790c2a435019745a27dafad4e2584c. Aucun nouveau build Android pour résoudre un problème iOS.
-- Flutter natif existant retenu. Pas de PWA mobile, pas de réécriture, pas de multiplication des architectures.
+- Flutter natif existant et historique Apple conservés comme acquis ; décision du 2026-12-01 : PWA Atrium existante prioritaire pour iPhone, iPad et Mac, sans reprise native.
 - iOS sur branche ios-atrium-development, master intact. Protocole AGENTS.md conservé.
 - Firebase humhub-lefil réutilisé ; bundle net.lefil.atrium. Pas de nouveau projet Firebase ni de configuration fictive. Configuration iOS rapportée réalisée par Codex ; validation CI à venir.
 - Flutter version .fvmrc : 3.47.0. Xcode 26.3 prévu. Vérifier compatibilité réelle avant exécution.
@@ -42,3 +42,4 @@ Sources : https://github.com/humhub/app/issues/293 ; https://github.com/humhub/a
 - 2026-12-01 : reprise de l’étape 04 sur `de6da9c4db86f6922fc58611e3adc2671926b699`. Un seul run CI macOS a été déclenché après les échecs de capacité `46698226949` et `46704167328` ; run `46716052075` encore en attente, sans artefact ni revendication de compilation. Rollback : annuler uniquement les modifications documentaires locales si nécessaire ; ne pas relancer sans cause nouvelle.
 - 2026-12-01 : après annulation du run `46719010878` sans step exécuté, contournement de capacité retenu : `macos-26-intel` standard gratuit. Justification : REX `actions/runner-images#15291`; README macOS 26 confirme Xcode 26.3; Appetize accepte les builds `.app` de simulateur et recommande ARM sans l'exiger. Aucun changement de code, dépendance, prestataire ou coût. Rollback ciblé : restaurer uniquement `runs-on: macos-26` si la catégorie Intel échoue pour une cause autre que capacité.
 - Preuve de faisabilité conservée : le workflow garde Xcode 26.3, Flutter `.fvmrc` et les dépendances verrouillées ; l'architecture de l'artefact sera contrôlée après compilation.
+- 2026-12-01 : réorientation utilisateur vers la PWA Atrium existante. Android publié, Windows validé, page commune d'installation et mécanismes HumHub sont conservés. Étape active 01 : sanctuariser, vérifier la compatibilité Apple, puis seulement décider d'éventuelles adaptations. Aucun développement PWA, aucune compilation et aucun changement de production avant validation technique. Rollback : restaurer le référentiel documentaire précédent par le commit parent, sans toucher au code ni aux plateformes protégées.

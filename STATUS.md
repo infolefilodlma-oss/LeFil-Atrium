@@ -1,16 +1,26 @@
 # État de référence — 2026-12-01
 
-Objectif : GOALS.md. Plan : PLANS.md. Étape active : 04. Trois étapes préparatoires réalisées ; leur validation fonctionnelle reste à établir. Aucun pourcentage de réussite fonctionnelle ne doit être déduit de ce décompte.
+## Arrêt immédiat du natif iOS — 2026-12-01
+- Décision : arrêter le développement et la compilation natifs iOS ; ne lancer aucune nouvelle compilation.
+- Nouvelle cible : PWA Le Fil Atrium installable sur iPhone et iPad, avec notifications et visioconférence via les mécanismes HumHub existants.
+- Condition préalable : aucune implémentation PWA avant validation de la solution technique.
+- Run CI concerné : `46724770419`, SHA `ee9e21d54c359f4cd461541f9e59cb2e3c997156`; demande d'annulation non vérifiable immédiatement car l'API GitHub répond HTTP 403 pour dépassement de quota.
+- Arrêt local vérifié : aucun processus Flutter, Xcode, CocoaPods ou simulateur actif sur le VPS.
+- Préservation : commits et fichiers existants conservés ; Android, Windows, HumHub production et code applicatif non modifiés.
+- Étape 04 native : ARRÊTÉE, sans déclaration de succès ni artefact supplémentaire.
+- Prochaine étape : produire une étude technique PWA/notifications/visioconférence pour validation, sans développement.
+
+Objectif : GOALS.md. Plan : PLANS.md. Étape active : 01. Le chantier natif Apple est arrêté et son historique est conservé. Aucun pourcentage de réussite fonctionnelle ne doit être déduit de ce décompte.
 
 | ID | État | Preuve / résultat |
 |---|---|---|
-| 01 | RÉALISÉ | Arborescence iOS, Xcode, Podfile et composants Flutter vérifiés sur GitHub ; référence Android 9db8f6a37b790c2a435019745a27dafad4e2584c |
-| 02 | RÉALISÉ | Codex rapporte configuration Firebase iOS dans humhub-lefil et secret GitHub ; contrôle CI non exécuté |
-| 03 | RÉALISÉ | Codex rapporte adaptations iOS et contrôles plist/YAML ; branche ios-atrium-development a6943d34f34139d8c2e2bfbf99f4ed1092649e8b ; tests fonctionnels non exécutés |
-| 04 | BLOQUÉ | Runs 46698226949 et 46704167328 terminés en failure, jobs annulés sans étapes ; second run runner_id=0, aucun artefact |
-| 05 | À FAIRE | Aucun simulateur testé |
-| 06 | À FAIRE | Appetize retenu ; aucun build importé ni lien de recette |
-| 07 | À FAIRE | Distribution après recette ; D-U-N-S demandé, pas de paiement, aucune nouvelle démarche |
+| 01 | EN COURS | Référentiel et historique natif à sanctuariser ; arrêt local vérifié, état Git à publier |
+| 02 | À FAIRE | Compatibilité Apple de la PWA existante à établir sans modification |
+| 03 | À FAIRE | Adaptations strictement nécessaires après validation technique |
+| 04 | À FAIRE | Notifications à valider |
+| 05 | À FAIRE | Visioconférence à valider |
+| 06 | À FAIRE | Page commune d'installation à finaliser |
+| 07 | À FAIRE | Réception générale PWA |
 
 ## Preuves directes
 - https://github.com/infolefilodlma-oss/LeFil-Atrium/actions/runs/46698226949
@@ -19,7 +29,7 @@ Objectif : GOALS.md. Plan : PLANS.md. Étape active : 04. Trois étapes prépara
 - master avant création du référentiel : 3d569b93ed1a7795f320d02a6058a9f897c85c7c
 
 ## Prochaine action
-Étape 04 : résoudre l'accès à une infrastructure de compilation compatible, sans relance identique et sans dépense. Aucun changement Xcode/Firebase sans défaut démontré.
+Étape 01 : publier la réorientation documentaire et la sauvegarde de référence. Ne lancer aucune compilation ni développement PWA avant validation de la solution technique.
 
 ## Format obligatoire de mise à jour
 Date UTC ; étape active ; objectif inchangé ; résultat attendu ; actions réellement exécutées ; SHA/run/artefact/tests ; verdict ; non-régression ; prochaine action du plan ; intervention humaine uniquement si indispensable. Les statuts sont À FAIRE, EN COURS, RÉALISÉ, VALIDÉ, ÉCHOUÉ, BLOQUÉ. RÉALISÉ n'est pas VALIDÉ. Pour VALIDÉ fournir des preuves vérifiables et satisfaire ACCEPTANCE. Conserver l'historique des échecs et décisions. Ne pas écrire de secret.
@@ -61,6 +71,13 @@ Run 46710109874 : contrôle exécuté sur Ubuntu, échec sur deux différences A
 - Correction minimale préparée : `.github/workflows/lefil-atrium-ios-development.yml` passe de `macos-26` à `macos-26-intel`; Xcode 26.3, Flutter 3.47.0, dépendances et contrôles restent inchangés.
 - Non-régression : aucun code applicatif, fichier Android, dépendance ou production web modifié. Aucun paiement ni changement de prestataire.
 - Prochaine action : contrôle du diff, commit contrôlé, puis une seule exécution CI sur la catégorie Intel ; vérifier l'architecture de l'artefact avant toute recette Appetize.
+
+## Exécution macos-26-intel — 2026-12-01
+- Commit workflow/documentation : `ee9e21d54c359f4cd461541f9e59cb2e3c997156`.
+- Run unique déclenché automatiquement par le push : https://github.com/infolefilodlma-oss/LeFil-Atrium/actions/runs/46724770419 ; job `142919576952` sur `macos-26-intel`.
+- Étapes vérifiées avec succès : checkout SHA, sélection Xcode 26.3, installation Flutter 3.47.0, préflight outils/simulateurs et validation Firebase.
+- État courant : installation des dépendances verrouillées en cours ; aucun artefact `.app` ni résultat de tests encore disponible.
+- Verdict : capacité Intel validée opérationnellement ; étape 04 reste ouverte jusqu'à la fin de l'installation, analyse, tests, compilation, installation simulateurs et contrôle d'architecture.
 
 ## Réception du dispositif de pilotage — 2026-12-01
 - Dépôt VPS réutilisé : `/home/philippea/atrium-app` ; remote officiel `https://github.com/infolefilodlma-oss/LeFil-Atrium.git` via `atrium-official` ; branche `ios-atrium-development`.
