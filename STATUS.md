@@ -1,0 +1,25 @@
+# État de référence — 2026-12-01
+
+Objectif : GOALS.md. Plan : PLANS.md. Étape active : 04. Trois étapes préparatoires réalisées ; leur validation fonctionnelle reste à établir. Aucun pourcentage de réussite fonctionnelle ne doit être déduit de ce décompte.
+
+| ID | État | Preuve / résultat |
+|---|---|---|
+| 01 | RÉALISÉ | Arborescence iOS, Xcode, Podfile et composants Flutter vérifiés sur GitHub ; référence Android 9db8f6a37b790c2a435019745a27dafad4e2584c |
+| 02 | RÉALISÉ | Codex rapporte configuration Firebase iOS dans humhub-lefil et secret GitHub ; contrôle CI non exécuté |
+| 03 | RÉALISÉ | Codex rapporte adaptations iOS et contrôles plist/YAML ; branche ios-atrium-development a6943d34f34139d8c2e2bfbf99f4ed1092649e8b ; tests fonctionnels non exécutés |
+| 04 | BLOQUÉ | Runs 46698226949 et 46704167328 terminés en failure, jobs annulés sans étapes ; second run runner_id=0, aucun artefact |
+| 05 | À FAIRE | Aucun simulateur testé |
+| 06 | À FAIRE | Appetize retenu ; aucun build importé ni lien de recette |
+| 07 | À FAIRE | Distribution après recette ; D-U-N-S demandé, pas de paiement, aucune nouvelle démarche |
+
+## Preuves directes
+- https://github.com/infolefilodlma-oss/LeFil-Atrium/actions/runs/46698226949
+- https://github.com/infolefilodlma-oss/LeFil-Atrium/actions/runs/46704167328
+- https://github.com/infolefilodlma-oss/LeFil-Atrium/commit/a6943d34f34139d8c2e2bfbf99f4ed1092649e8b
+- master avant création du référentiel : 3d569b93ed1a7795f320d02a6058a9f897c85c7c
+
+## Prochaine action
+Étape 04 : résoudre l'accès à une infrastructure de compilation compatible, sans relance identique et sans dépense. Aucun changement Xcode/Firebase sans défaut démontré.
+
+## Format obligatoire de mise à jour
+Date UTC ; étape active ; objectif inchangé ; résultat attendu ; actions réellement exécutées ; SHA/run/artefact/tests ; verdict ; non-régression ; prochaine action du plan ; intervention humaine uniquement si indispensable. Les statuts sont À FAIRE, EN COURS, RÉALISÉ, VALIDÉ, ÉCHOUÉ, BLOQUÉ. RÉALISÉ n'est pas VALIDÉ. Pour VALIDÉ fournir des preuves vérifiables et satisfaire ACCEPTANCE. Conserver l'historique des échecs et décisions. Ne pas écrire de secret.

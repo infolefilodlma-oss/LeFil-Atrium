@@ -1,0 +1,25 @@
+name: Atrium pilotage
+on:
+  push:
+    branches: [ios-atrium-development]
+    paths:
+      - '**.md'
+      - 'tools/check_pilotage.py'
+      - '.github/workflows/atrium-pilotage.yml'
+      - 'ios/**'
+      - 'android/**'
+      - 'lib/**'
+      - '.github/workflows/**'
+  pull_request:
+    branches: [master]
+permissions:
+  contents: read
+jobs:
+  pilotage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 tools/check_pilotage.py
