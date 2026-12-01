@@ -13,6 +13,9 @@ La vérification en lecture seule confirme une PWA HumHub existante : manifeste 
 ### Preuves de l'étape 02 — 2026-12-01
 L'installation active `/var/www/humhub` a été inspectée directement et uniquement en lecture seule. `fcm-push` est en version 2.2.12 et `jitsi-meet` en version 1.2.4. Les mécanismes PWA, FCM et Jitsi sont présents ; les routes manifeste, service worker et Jitsi répondent. Le CLI HumHub ne permet pas d'obtenir la version, car le bootstrap rencontre `custom_pages` et la classe REST manquante. Aucune adaptation n'est indispensable structurellement avant les recettes Apple ; les vérifications à venir doivent porter sur geste utilisateur pour les notifications et permissions caméra/microphone sur parcours authentifié. Aucun changement de production n'est autorisé dans ce lot.
 
+### Étape 03 clôturée / pré-recette étape 04 — 2026-12-01
+Étape 03 clôturée sans modification : aucune adaptation indispensable n'a été identifiée. Le module actif `fcm-push 2.2.12` contient les correctifs iOS/PWA de permission au geste utilisateur et de service worker ; le worker public expose Firebase Messaging et `notificationclick`, et sa configuration Firebase est injectée. La syntaxe des scripts FCM est valide. La recette contractuelle reste obligatoirement réelle sur iPhone/iPad : PWA installée depuis l'écran d'accueil, permission accordée par clic, token enregistré, notification HumHub reçue en arrière-plan et ouverture vérifiée. Sans appareil/session authentifiée, l'étape 04 reste ouverte.
+
 | ID | Résultat observable | Porte de sortie |
 |---|---|---|
 | 01 | Acquis sanctuarisés et compatibilité Apple de la PWA établie | État Git, sauvegarde, architecture PWA, prérequis notifications/visio et limites documentés |

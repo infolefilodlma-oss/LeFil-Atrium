@@ -39,14 +39,14 @@
 - Version HumHub non établie : `php protected/yii version` échoue avant exécution utile, d'abord sur la route inexistante puis sur `custom_pages` (`humhub\\modules\\rest\\components\\BaseContentController` absent). Aucun numéro n'est déduit et aucune correction n'est appliquée.
 - Verdict : étape 02 RÉALISÉE pour l'inventaire direct et la compatibilité structurelle, non VALIDÉE fonctionnellement sur iPhone/iPad. Obstacles reportés aux étapes 04–05 : accès authentifié/appareil Apple et clarification de la version HumHub active.
 
-Objectif : GOALS.md. Plan : PLANS.md. Étape active : 01. Le chantier natif Apple est arrêté et son historique est conservé. Aucun pourcentage de réussite fonctionnelle ne doit être déduit de ce décompte.
+Objectif : GOALS.md. Plan : PLANS.md. Étape active : 04. Le chantier natif Apple est arrêté et son historique est conservé. Aucun pourcentage de réussite fonctionnelle ne doit être déduit de ce décompte.
 
 | ID | État | Preuve / résultat |
 |---|---|---|
 | 01 | RÉALISÉ | Référentiel sanctuarisé ; PWA existante, service worker/FCM, Firebase local et preuve historique Jitsi relevés ; versions HumHub/fcm-push et tests fonctionnels restent à établir |
-| 02 | À FAIRE | Compatibilité Apple de la PWA existante à établir sans modification |
-| 03 | À FAIRE | Adaptations strictement nécessaires après validation technique |
-| 04 | À FAIRE | Notifications à valider |
+| 02 | RÉALISÉ | Installation active inspectée ; PWA, FCM 2.2.12 et Jitsi 1.2.4 compatibles structurellement, version HumHub non exposée par le CLI défaillant |
+| 03 | RÉALISÉ | Aucune adaptation indispensable identifiée ; aucun changement applicatif ou production requis |
+| 04 | EN COURS | Contrôles automatiques FCM réussis ; réception Apple réelle encore à démontrer |
 | 05 | À FAIRE | Visioconférence à valider |
 | 06 | À FAIRE | Page commune d'installation à finaliser |
 | 07 | À FAIRE | Réception générale PWA |
@@ -58,7 +58,16 @@ Objectif : GOALS.md. Plan : PLANS.md. Étape active : 01. Le chantier natif Appl
 - master avant création du référentiel : 3d569b93ed1a7795f320d02a6058a9f897c85c7c
 
 ## Prochaine action
-Étape 02 : établir la compatibilité Apple de la PWA existante et ses limites, sans modifier la production ni commencer le développement PWA.
+Étape 04 : exécuter le test réel sur iPhone/iPad avec PWA installée, session authentifiée et notification HumHub déclenchée ; ne pas déclarer validé sans réception observée.
+
+## Étape 03 clôturée et étape 04 — notifications Apple — 2026-12-01
+- Aucune adaptation indispensable identifiée à l'étape 02 : étape 03 clôturée sans modification.
+- Installation active vérifiée en lecture seule : `/var/www/humhub/protected/modules/fcm-push/module.json`, version `2.2.12`, compatible HumHub `1.18` selon son manifeste. Le changelog actif contient les correctifs iOS/PWA #96 de 2.2.7 et le traitement des clics iOS de 2.2.8.
+- Contrôles automatiques : service worker public HTTP 200 ; Firebase Messaging, `notificationclick`, deux scripts Firebase compat et configuration Firebase (`apiKey`, `appId`, `messagingSenderId`, `projectId`) présents ; syntaxe Node des deux scripts FCM réussie.
+- Contrôle négatif interprété correctement : `Notification.requestPermission` et `navigator.serviceWorker` ne sont pas attendus dans le worker public ; la demande de permission est dans le script de page, au clic utilisateur, conformément au code FCM actif.
+- Test réel préparé mais non exécutable ici : sur iPhone/iPad sous iOS/iPadOS 16.4+, ajouter `https://atrium.le-fil.net` à l'écran d'accueil, ouvrir la PWA, se connecter, cliquer « Enable Mobile notifications », accepter l'autorisation, puis déclencher une notification HumHub depuis un autre compte/session et vérifier bannière, écran verrouillé/centre de notifications, badge et ouverture du contenu.
+- Obstacle bloquant : aucune session authentifiée ni appareil Apple disponible dans cet environnement ; aucune réception effective ne peut être prouvée. La version HumHub reste également non déterminée, le CLI échouant au bootstrap sur `custom_pages`.
+- Verdict : étape 03 RÉALISÉE sans changement ; étape 04 EN COURS, non validée. Android, Windows, production et dépendances préservés.
 
 ## Format obligatoire de mise à jour
 Date UTC ; étape active ; objectif inchangé ; résultat attendu ; actions réellement exécutées ; SHA/run/artefact/tests ; verdict ; non-régression ; prochaine action du plan ; intervention humaine uniquement si indispensable. Les statuts sont À FAIRE, EN COURS, RÉALISÉ, VALIDÉ, ÉCHOUÉ, BLOQUÉ. RÉALISÉ n'est pas VALIDÉ. Pour VALIDÉ fournir des preuves vérifiables et satisfaire ACCEPTANCE. Conserver l'historique des échecs et décisions. Ne pas écrire de secret.
