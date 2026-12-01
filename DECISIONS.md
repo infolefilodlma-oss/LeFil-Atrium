@@ -23,3 +23,5 @@
 - https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches
 
 Vérifier l'actualité des sources pour toute nouvelle décision. Ajouter date, raison, preuve, impact, rollback à tout nouvel arbitrage. Ne pas effacer les acquis.
+
+- Référence du contrôle de périmètre iOS : 3d569b93ed1a7795f320d02a6058a9f897c85c7c, ancêtre confirmé de a6943d3. Le SHA APK 9db8f6a demeure la référence de livraison, distincte du point de départ de la branche. Premier contrôle CI 46710109874 : échec légitime sur différences historiques hors chantier ; correction de la base seule.

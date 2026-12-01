@@ -23,3 +23,6 @@ Objectif : GOALS.md. Plan : PLANS.md. Étape active : 04. Trois étapes prépara
 
 ## Format obligatoire de mise à jour
 Date UTC ; étape active ; objectif inchangé ; résultat attendu ; actions réellement exécutées ; SHA/run/artefact/tests ; verdict ; non-régression ; prochaine action du plan ; intervention humaine uniquement si indispensable. Les statuts sont À FAIRE, EN COURS, RÉALISÉ, VALIDÉ, ÉCHOUÉ, BLOQUÉ. RÉALISÉ n'est pas VALIDÉ. Pour VALIDÉ fournir des preuves vérifiables et satisfaire ACCEPTANCE. Conserver l'historique des échecs et décisions. Ne pas écrire de secret.
+
+## Contrôle de gouvernance
+Run 46710109874 : contrôle exécuté sur Ubuntu, échec sur deux différences Android antérieures au chantier iOS (android/settings.gradle et workflow Android). Comparaison GitHub du point de départ réel 3d569b93ed1a7795f320d02a6058a9f897c85c7c vers a6943d3 : aucun fichier Android modifié. Corriger la référence de comparaison, sans modifier Android ni neutraliser le contrôle. Protection serveur master : lecture refusée HTTP 403 ; aucun ruleset visible. Vérification administrative à réaliser.

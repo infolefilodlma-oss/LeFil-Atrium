@@ -12,7 +12,7 @@ def git(*args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--base", default="9db8f6a37b790c2a435019745a27dafad4e2584c")
+    parser.add_argument("--base", default="3d569b93ed1a7795f320d02a6058a9f897c85c7c")
     args = parser.parse_args()
     errors = []
     for name in ("AGENTS.md", "GOALS.md", "PLANS.md", "STATUS.md", "ACCEPTANCE.md", "DECISIONS.md"):
