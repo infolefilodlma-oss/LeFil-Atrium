@@ -1,0 +1,40 @@
+name: Écho test APK via Atrium infrastructure
+
+on:
+  push:
+    branches: ["ci/echo-android-build"]
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-apk:
+    name: Build Écho debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout Écho Android
+        uses: actions/checkout@v4
+        with:
+          repository: infolefilodlma-oss/Echo-Android
+          ref: 5376d2f17a8b38fef92d3ef9ec5cefe730ac4fbf
+          persist-credentials: false
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Assemble test APK
+        run: ./gradlew :app:assembleGplayDebug --no-configuration-cache --stacktrace
+
+      - name: Upload test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: echo-test-apk-${{ github.sha }}
+          path: app/build/outputs/apk/gplay/debug/*-universal-debug.apk
+          if-no-files-found: error
